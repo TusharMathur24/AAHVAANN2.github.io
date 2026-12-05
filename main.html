@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#254b40">
+    <meta name="description"
+        content="Discover India through its people. Explore invitations to Indian weddings, festivals, and food, family and cultural experiences with AAHVAANN.">
+
+    <title>AAHVAANN — An Invitation to Belong</title>
+
+    <style>
+        :root {
+            --cream: #faf7f0;
+            --paper: #fffdf8;
+            --green: #254b40;
+            --green-dark: #18372f;
+            --terracotta: #a9533d;
+            --gold: #a87932;
+            --rose: #eee0d9;
+            --ink: #302f29;
+            --muted: #716e63;
+            --line: #e5ddd0;
+            --serif: Georgia, "Times New Roman", serif;
+            --sans: "Segoe UI", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            line-height: 1.12;
+        }
+
+        h1 {
+            margin-bottom: 26px;
+            font-size: clamp(3.2rem, 5.7vw, 5.5rem);
+            letter-spacing: -.055em;
+        }
+
+        h2 {
+            margin-bottom: 22px;
+            font-size: clamp(2.3rem, 4vw, 3.65rem);
+            letter-spacing: -.04em;
+        }
+
+        h3 {
+            font-size: 1.55rem;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--terracotta);
+            outline-offset: 5px;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding-block: 95px;
+        }
+
+        .eyebrow {
+            margin-bottom: 18px;
+            color: var(--terracotta);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            min-height: 51px;
+            padding: 14px 24px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: var(--green);
+            color: white;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border-color: #c9c2b5;
+            background: transparent;
+            color: var(--green);
+        }
+
+        .btn-outline:hover {
+            background: #eee8dc;
+        }
+
+        .btn-light {
+            background: var(--cream);
+            color: var(--green);
+        }
+
+        .btn-light:hover {
+            background: #e9decb;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -80px;
+            left: 20px;
+            z-index: 100;
+            padding: 12px 20px;
+            background: white;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        /* Navigation */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(250, 247, 240, .98);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--green);
+        }
+
+        .brand-mark {
+            width: 35px;
+            height: 35px;
+            color: var(--terracotta);
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            display: block;
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            letter-spacing: .12em;
+            line-height: 1.2;
+        }
+
+        .brand-tagline {
+            display: block;
+            margin-top: 5px;
+            font-size: .55rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a:not(.btn) {
+            font-size: .83rem;
+            text-decoration: none;
+        }
+
+        .nav-links a:not(.btn):hover {
+            color: var(--terracotta);
+        }
+
+        .menu-toggle {
+            display: none;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            gap: 70px;
+            align-items: center;
+            padding-block: 65px 80px;
+        }
+
+        .hero-copy {
+            padding-block: 20px;
+        }
+
+        .hero h1 em {
+            color: var(--terracotta);
+            font-weight: 400;
+        }
+
+        .hero-description {
+            max-width: 455px;
+            color: var(--muted);
+            font-size: .99rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .hero-note {
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: .75rem;
+        }
+
+        .hero-note span {
+            margin-right: 7px;
+            color: var(--gold);
+        }
+
+        .hero-visual {
+            position: relative;
+            padding: 12px;
+            border: 1px solid #d7c5a8;
+            border-radius: 250px 250px 10px 10px;
+        }
+
+        .hero-image {
+            height: 565px;
+            overflow: hidden;
+            border-radius: 240px 240px 5px 5px;
+            background: var(--rose);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .invitation-card {
+            position: absolute;
+            left: -42px;
+            bottom: 35px;
+            width: 215px;
+            padding: 21px;
+            border: 1px solid #e1d3bf;
+            background: var(--paper);
+            box-shadow: 0 10px 35px #302f2910;
+            text-align: center;
+            transform: rotate(-4deg);
+        }
+
+        .invitation-card .small {
+            display: block;
+            color: var(--gold);
+            font-size: .58rem;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+        }
+
+        .invitation-card .hindi {
+            display: block;
+            margin: 7px 0;
+            color: var(--terracotta);
+            font-size: 1.8rem;
+            line-height: 1.4;
+        }
+
+        .invitation-card p {
+            margin: 0;
+            color: var(--green);
+            font-family: var(--serif);
+            font-size: 1.15rem;
+        }
+
+        .hero-flower {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            right: -25px;
+            top: 20px;
+            color: var(--gold);
+            opacity: .65;
+            pointer-events: none;
+        }
+
+        /* Quiet promise strip */
+
+        .promise-strip {
+            border-block: 1px solid var(--line);
+            background: #f3eee4;
+        }
+
+        .promise-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px 45px;
+            padding-block: 22px;
+            color: var(--green);
+            font-size: .8rem;
+        }
+
+        .promise-row span::before {
+            content: "✦";
+            margin-right: 11px;
+            color: var(--gold);
+        }
+
+        /* Three offerings */
+
+        .section-top {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .section-top h2 {
+            margin-bottom: 0;
+        }
+
+        .section-intro {
+            max-width: 330px;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: .93rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--paper);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px #302f290a;
+        }
+
+        .card-photo {
+            position: relative;
+            height: 270px;
+            overflow: hidden;
+            background: #e9ddd0;
+        }
+
+        .card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .card:hover .card-photo img {
+            transform: scale(1.04);
+        }
+
+        .festival-photo img {
+            object-position: 50% 50%;
+        }
+
+        .food-photo img {
+            object-position: center 55%;
+        }
+
+        .photo-tag {
+            position: absolute;
+            left: 17px;
+            bottom: 17px;
+            padding: 7px 11px;
+            background: rgba(255, 253, 248, .96);
+            color: var(--green);
+            font-size: .59rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            position: relative;
+            padding: 29px 25px 25px;
+        }
+
+        .category-icon {
+            position: absolute;
+            top: -23px;
+            right: 22px;
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 4px solid var(--paper);
+            border-radius: 50%;
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .category-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .festival-icon {
+            background: #ad7b33;
+        }
+
+        .culture-icon {
+            background: var(--green);
+        }
+
+        .card-body h3 {
+            margin-bottom: 14px;
+            font-size: 1.45rem;
+        }
+
+        .card-body p {
+            margin-bottom: 22px;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        .text-link {
+            color: var(--terracotta);
+            font-size: .8rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .text-link:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .small-note {
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: .73rem;
+        }
+
+        /* Story and original vector illustration */
+
+        .story {
+            padding-block: 85px;
+            background: #efe7dc;
+            border-block: 1px solid var(--line);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 90px;
+            align-items: center;
+        }
+
+        .illustration-panel {
+            padding: 35px 25px 25px;
+            border: 1px solid #d8c5a6;
+            border-radius: 230px 230px 10px 10px;
+            background: #f8f1e5;
+            text-align: center;
+        }
+
+        .illustration-panel>svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .illustration-caption {
+            margin: 12px 0 0;
+            color: var(--gold);
+            font-size: .63rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .story-copy>p:not(.eyebrow) {
+            color: var(--muted);
+            font-size: .94rem;
+        }
+
+        .story-quote {
+            margin: 25px 0 0;
+            padding-left: 20px;
+            border-left: 2px solid var(--terracotta);
+            color: var(--green);
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+
+        /* How it works */
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 45px;
+        }
+
+        .step-number {
+            margin-bottom: 23px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid var(--line);
+            color: var(--gold);
+            font-family: var(--serif);
+            font-size: 2.2rem;
+        }
+
+        .steps h3 {
+            font-size: 1.35rem;
+        }
+
+        .steps p {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        /* Hosts */
+
+        .hosts {
+            position: relative;
+            overflow: hidden;
+            padding-block: 80px;
+            background: var(--green);
+            color: var(--cream);
+        }
+
+        .host-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hosts .eyebrow {
+            color: #e5c78c;
+        }
+
+        .hosts p {
+            color: #d6e0d8;
+            max-width: 490px;
+            font-size: .94rem;
+        }
+
+        .host-values {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 23px;
+        }
+
+        .host-values li {
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ffffff25;
+        }
+
+        .host-values strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #efd7a7;
+            font-size: .95rem;
+        }
+
+        .host-values span {
+            color: #d6e0d8;
+            font-size: .86rem;
+        }
+
+        .host-watermark {
+            position: absolute;
+            right: -100px;
+            bottom: -160px;
+            width: 460px;
+            height: 460px;
+            color: white;
+            opacity: .035;
+            pointer-events: none;
+        }
+
+        /* FAQs */
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 80px;
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+        }
+
+        summary {
+            padding: 21px 0;
+            color: var(--green);
+            font-size: .91rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        details p {
+            padding-right: 20px;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        /* Contact */
+
+        .contact {
+            background: #f0e7de;
+            border-top: 1px solid var(--line);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-copy>p:not(.eyebrow) {
+            max-width: 400px;
+            color: var(--muted);
+            font-size: .93rem;
+        }
+
+        .signature {
+            margin-top: 30px;
+            color: var(--terracotta);
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+
+        form {
+            padding: 32px;
+            border: 1px solid #ddcfbf;
+            border-radius: 10px;
+            background: var(--paper);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 13px;
+            border: 1px solid #ddd4c7;
+            border-radius: 4px;
+            background: white;
+            color: var(--ink);
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        .form-note {
+            margin: 17px 0;
+            color: var(--muted);
+            font-size: .72rem;
+        }
+
+        .form-status {
+            margin: 15px 0 0;
+            color: var(--green);
+            font-size: .84rem;
+        }
+
+        /* Footer */
+
+        footer {
+            padding-block: 38px;
+            background: var(--cream);
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-meta {
+            color: var(--muted);
+            font-size: .73rem;
+            text-align: right;
+        }
+
+        .footer-meta p {
+            margin-bottom: 5px;
+        }
+
+        .photo-credits {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .68rem;
+        }
+
+        .photo-credits a {
+            text-underline-offset: 3px;
+        }
+
+        /* Image fallback */
+
+        .image-unavailable {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            color: var(--green);
+            text-align: center;
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            background:
+                radial-gradient(circle at center, #ffffff70, transparent 65%),
+                #e9ddd0;
+        }
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 18px;
+            }
+
+            .hero {
+                gap: 40px;
+            }
+
+            .hero-image {
+                height: 510px;
+            }
+
+            .story-grid,
+            .host-grid,
+            .contact-grid,
+            .faq-grid {
+                gap: 45px;
+            }
+
+            .cards {
+                gap: 18px;
+            }
+
+            .card-body {
+                padding: 28px 20px 22px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                width: calc(100% - 36px);
+            }
+
+            .nav {
+                min-height: 76px;
+            }
+
+            .brand-name {
+                font-size: 1.25rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                padding: 24px;
+                background: var(--cream);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding-block: 35px 55px;
+            }
+
+            .hero-copy {
+                padding-block: 10px;
+            }
+
+            .hero-visual {
+                width: min(100%, 460px);
+                margin-inline: auto;
+            }
+
+            .hero-image {
+                height: 470px;
+            }
+
+            .hero-flower {
+                right: -8px;
+                width: 85px;
+                height: 85px;
+            }
+
+            .invitation-card {
+                left: -5px;
+                bottom: 25px;
+                width: 190px;
+            }
+
+            .section {
+                padding-block: 62px;
+            }
+
+            .section-top {
+                align-items: start;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .section-intro {
+                max-width: 520px;
+            }
+
+            .cards,
+            .story-grid,
+            .steps,
+            .host-grid,
+            .faq-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                gap: 25px;
+            }
+
+            .card-photo {
+                height: 300px;
+            }
+
+            .card-body {
+                padding: 30px 25px 25px;
+            }
+
+            .story {
+                padding-block: 60px;
+            }
+
+            .story-copy {
+                order: -1;
+            }
+
+            .illustration-panel {
+                width: min(100%, 440px);
+                margin-inline: auto;
+            }
+
+            .steps {
+                gap: 25px;
+            }
+
+            .hosts {
+                padding-block: 60px;
+            }
+
+            .faq-grid {
+                gap: 5px;
+            }
+
+            .footer-meta {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand {
+                gap: 8px;
+            }
+
+            .brand-mark {
+                width: 29px;
+                height: 29px;
+            }
+
+            .brand-tagline {
+                font-size: .49rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .hero-image {
+                height: 420px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                padding: 24px;
+            }
+
+            .promise-row {
+                justify-content: flex-start;
+                gap: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Reusable original floral vector -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"
+        style="position:absolute;overflow:hidden">
+        <defs>
+            <symbol id="floral-mark" viewBox="0 0 100 100">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="50" cy="27" rx="8" ry="19" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(45 50 50)" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(90 50 50)" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(135 50 50)" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(180 50 50)" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(225 50 50)" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(270 50 50)" />
+                    <ellipse cx="50" cy="27" rx="8" ry="19" transform="rotate(315 50 50)" />
+                    <circle cx="50" cy="50" r="6" />
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="#" aria-label="AAHVAANN home">
+                <svg class="brand-mark" aria-hidden="true">
+                    <use href="#floral-mark" />
+                </svg>
+                <span>
+                    <span class="brand-name">AAHVAANN</span>
+                    <span class="brand-tagline">An Invitation to Belong</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#experiences">Experiences</a>
+                <a href="#our-story">Our story</a>
+                <a href="#hosts">Become a host</a>
+                <a href="#enquire" class="btn">Find your invitation ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="hero container" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">India, through its people</p>
+
+                <h1 id="hero-title">
+                    Don’t just<br>
+                    visit India.<br>
+                    <em>Feel part of it.</em>
+                </h1>
+
+                <p class="hero-description">
+                    A wedding invitation. A festival evening. A meal shared
+                    with a family. Discover India through the celebrations,
+                    traditions and people who make it feel personal.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#experiences" class="btn">Explore experiences ↗</a>
+                    <a href="#our-story" class="btn btn-outline">Meet AAHVAANN</a>
+                </div>
+
+                <p class="hero-note">
+                    <span aria-hidden="true">✦</span>
+                    Thoughtful invitations. Meaningful connections.
+                </p>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image" data-fallback="An invitation to celebrate">
+                    <img src="https://i.pinimg.com/736x/91/05/a8/9105a8c8ee80abff386925db2861a114.jpg"
+                        alt="A couple taking part in an Indian wedding ceremony" width="900" height="1200"
+                        fetchpriority="high">
+                </div>
+
+                <svg class="hero-flower" aria-hidden="true">
+                    <use href="#floral-mark" />
+                </svg>
+
+                <div class="invitation-card">
+                    <span class="small">You are warmly invited</span>
+                    <span class="hindi" lang="hi">आह्वान</span>
+                    <p>An invitation<br>to belong.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="promise-strip">
+            <div class="promise-row container">
+                <span>People before itineraries</span>
+                <span>Culture shared with care</span>
+                <span>Invited guests, not spectators</span>
+            </div>
+        </div>
+
+        <section class="section container" id="experiences">
+            <div class="section-top">
+                <div>
+                    <p class="eyebrow">Three ways to feel connected</p>
+                    <h2>Some memories begin<br>with an invitation.</h2>
+                </div>
+
+                <p class="section-intro">
+                    Explore a more personal side of India through
+                    celebrations, shared traditions and everyday hospitality.
+                </p>
+            </div>
+
+            <div class="cards">
+
+                <!-- Offering 1 -->
+                <article class="card">
+                    <div class="card-photo" data-fallback="A shared celebration">
+                        <img src="https://i.pinimg.com/736x/ba/b6/51/bab651514a807cd06002a2922c8b9c4a.jpg"
+                            alt="An Indian wedding ceremony with a couple in traditional attire" width="900"
+                            height="650" loading="lazy" decoding="async">
+                        <span class="photo-tag">A shared celebration</span>
+                    </div>
+
+                    <div class="card-body">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg>
+                                <use href="#floral-mark" />
+                            </svg>
+                        </span>
+
+                        <h3>Indian weddings</h3>
+
+                        <p>
+                            Discover the joy, rituals, music and togetherness
+                            of a wedding celebration, with an invitation
+                            from a participating family.
+                        </p>
+
+                        <a class="text-link" href="#enquire" data-interest="Indian weddings">Enquire about weddings
+                            →</a>
+                    </div>
+                </article>
+
+                <!-- Offering 2 -->
+                <article class="card">
+                    <div class="card-photo festival-photo" data-fallback="Moments of joy">
+                        <img src="https://i.pinimg.com/736x/08/ff/c2/08ffc2bc4eaaa9b5f5e5437c78075e9d.jpg"
+                            alt="People celebrating Holi amid colourful powder" width="900" height="650" loading="lazy"
+                            decoding="async">
+                        <span class="photo-tag">Moments of joy</span>
+                    </div>
+
+                    <div class="card-body">
+                        <span class="category-icon festival-icon" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <circle cx="20" cy="20" r="6" />
+                                <path d="M20 2V10M20 30V38M2 20H10M30 20H38
+                  M7 7L13 13M27 27L33 33M7 33L13 27M27 13L33 7" />
+                            </svg>
+                        </span>
+
+                        <h3>Festivals & traditions</h3>
+
+                        <p>
+                            Explore the meaning behind celebrations such as
+                            Holi, Diwali and Navratri through locally hosted
+                            participation.
+                        </p>
+
+                        <a class="text-link" href="#enquire" data-interest="Festivals and traditions">Enquire about
+                            festivals →</a>
+                    </div>
+                </article>
+
+                <!-- Offering 3 -->
+                <article class="card">
+                    <div class="card-photo food-photo" data-fallback="A more personal India">
+                        <img src="https://images.pexels.com/photos/32083371/pexels-photo-32083371.jpeg?auto=compress&cs=tinysrgb&w=900"
+                            alt="An Indian food platter with a variety of dishes" width="900" height="650"
+                            loading="lazy" decoding="async">
+                        <span class="photo-tag">A more personal India</span>
+                    </div>
+
+                    <div class="card-body">
+                        <span class="category-icon culture-icon" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M5 22H35C33 31 27 34 20 34S7 31 5 22Z" />
+                                <path d="M12 17C8 12 15 10 12 5
+                  M20 17C16 12 23 10 20 5
+                  M28 17C24 12 31 10 28 5" />
+                                <path d="M11 36H29" />
+                            </svg>
+                        </span>
+
+                        <h3>Food, family & culture</h3>
+
+                        <p>
+                            Connect through regional food, conversation
+                            and traditions. Discover the stories that make
+                            a place feel personal.
+                        </p>
+
+                        <a class="text-link" href="#enquire" data-interest="Food, family and culture">Enquire about
+                            cultural visits →</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="small-note">
+                Illustrative photographs, not participating hosts.
+                Experiences depend on host consent, dates, location and availability.
+            </p>
+        </section>
+
+        <section class="story" id="our-story">
+            <div class="container story-grid">
+
+                <div class="illustration-panel">
+                    <!-- Original wedding pavilion vector -->
+                    <svg viewBox="0 0 500 420" role="img" aria-labelledby="mandap-title mandap-desc">
+                        <title id="mandap-title">An invitation to an Indian celebration</title>
+                        <desc id="mandap-desc">
+                            An illustrated wedding pavilion with terracotta drapes,
+                            golden columns, floral garlands and decorative lamps.
+                        </desc>
+
+                        <defs>
+                            <linearGradient id="pillar-gold">
+                                <stop stop-color="#b48b4b" />
+                                <stop offset=".5" stop-color="#ecd7aa" />
+                                <stop offset="1" stop-color="#b48b4b" />
+                            </linearGradient>
+
+                            <g id="garland-flower">
+                                <circle r="8" fill="#d49a45" />
+                                <circle r="4" fill="#efd09a" />
+                            </g>
+
+                            <g id="diya">
+                                <path d="M-17 0Q0 19 17 0Z" fill="#ad7945" />
+                                <path d="M0 0C-8-9 0-21 0-21C10-10 7-4 0 0Z" fill="#ddab54" />
+                            </g>
+                        </defs>
+
+                        <circle cx="250" cy="190" r="145" fill="#efe2cb" />
+                        <circle cx="250" cy="190" r="130" fill="none" stroke="#d9c3a0" />
+
+                        <!-- Pavilion roof -->
+                        <path d="M65 155L250 75L435 155Z" fill="#a9533d" />
+                        <path d="M88 152L250 93L412 152" fill="none" stroke="#e5c58d" stroke-width="2" />
+
+                        <rect x="65" y="154" width="370" height="22" rx="3" fill="#824532" />
+                        <path d="M75 165H425" stroke="#d6b77d" stroke-width="2" />
+
+                        <path d="M241 76L250 54L259 76Z" fill="#a87932" />
+                        <circle cx="250" cy="52" r="4" fill="#c9a66b" />
+
+                        <!-- Columns -->
+                        <rect x="90" y="176" width="24" height="169" fill="url(#pillar-gold)" />
+                        <rect x="386" y="176" width="24" height="169" fill="url(#pillar-gold)" />
+
+                        <g fill="#b68d51">
+                            <rect x="83" y="175" width="38" height="12" rx="2" />
+                            <rect x="379" y="175" width="38" height="12" rx="2" />
+                            <rect x="81" y="341" width="42" height="15" rx="2" />
+                            <rect x="377" y="341" width="42" height="15" rx="2" />
+                        </g>
+
+                        <!-- Drapes -->
+                        <path d="M115 176H196Q144 228 130 329H115Z" fill="#ba705b" />
+                        <path d="M385 176H304Q356 228 370 329H385Z" fill="#ba705b" />
+
+                        <path d="M124 180Q158 206 133 275
+              M376 180Q342 206 367 275" fill="none" stroke="#d7a08a" stroke-width="2" />
+
+                        <path d="M115 265L140 272M385 265L360 272" stroke="#d6b77d" stroke-width="6" />
+
+                        <!-- Floral garland -->
+                        <path d="M125 182Q250 267 375 182" fill="none" stroke="#b48b4b" />
+
+                        <use href="#garland-flower" x="128" y="184" />
+                        <use href="#garland-flower" x="150" y="197" />
+                        <use href="#garland-flower" x="173" y="208" />
+                        <use href="#garland-flower" x="197" y="218" />
+                        <use href="#garland-flower" x="222" y="223" />
+                        <use href="#garland-flower" x="250" y="225" />
+                        <use href="#garland-flower" x="278" y="223" />
+                        <use href="#garland-flower" x="303" y="218" />
+                        <use href="#garland-flower" x="327" y="208" />
+                        <use href="#garland-flower" x="350" y="197" />
+                        <use href="#garland-flower" x="372" y="184" />
+
+                        <!-- Stage and carpet -->
+                        <rect x="65" y="354" width="370" height="17" rx="3" fill="#be9c6a" />
+                        <rect x="50" y="371" width="400" height="13" rx="3" fill="#dac29a" />
+                        <ellipse cx="250" cy="348" rx="109" ry="13" fill="#dfc9aa" />
+
+                        <!-- Cushions -->
+                        <rect x="156" y="319" width="60" height="24" rx="10" fill="#254b40" />
+                        <rect x="284" y="319" width="60" height="24" rx="10" fill="#254b40" />
+                        <path d="M165 331H207M293 331H335" stroke="#d6b77d" stroke-width="2" />
+
+                        <!-- Decorative ceremonial fire -->
+                        <path d="M228 328H272L266 350H234Z" fill="#a8784c" />
+                        <path d="M239 329C223 311 246 304 245 287
+              C265 302 253 308 265 316
+              C274 324 259 335 250 332Z" fill="#d49a45" />
+                        <path d="M246 329C239 316 251 313 250 304
+              C264 316 257 326 250 331Z" fill="#eed09a" />
+
+                        <use href="#diya" x="135" y="349" />
+                        <use href="#diya" x="365" y="349" />
+
+                        <!-- Floral foreground -->
+                        <g fill="#ba705b">
+                            <ellipse cx="111" cy="397" rx="6" ry="3" />
+                            <ellipse cx="177" cy="391" rx="6" ry="3" />
+                            <ellipse cx="321" cy="397" rx="6" ry="3" />
+                            <ellipse cx="394" cy="391" rx="6" ry="3" />
+                        </g>
+                    </svg>
+
+                    <p class="illustration-caption">
+                        A celebration. A connection. A welcome.
+                    </p>
+                </div>
+
+                <div class="story-copy">
+                    <p class="eyebrow">The heart of AAHVAANN</p>
+                    <h2>More than a destination.<br>A human connection.</h2>
+
+                    <p>
+                        We believe a journey becomes more meaningful when
+                        you experience a place through its people—not only
+                        through its landmarks.
+                    </p>
+
+                    <p>
+                        AAHVAANN is being built to connect international
+                        travellers with Indian families and local hosts who
+                        want to share celebrations, traditions and everyday warmth.
+                    </p>
+
+                    <p>
+                        Every invitation begins with respect. Hosts choose
+                        what they wish to share, and guests participate
+                        with curiosity, consideration and care.
+                    </p>
+
+                    <blockquote class="story-quote">
+                        Don’t just visit India.<br>Be a part of India.
+                    </blockquote>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section container" id="how-it-works">
+            <div class="section-heading">
+                <p class="eyebrow">From curiosity to connection</p>
+                <h2>A thoughtful beginning.<br>A meaningful experience.</h2>
+            </div>
+
+            <div class="steps">
+                <article>
+                    <div class="step-number">01</div>
+                    <h3>Tell us what inspires you</h3>
+                    <p>
+                        Share your travel dates, preferred location and the
+                        celebrations or cultural experiences you would
+                        love to explore.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="step-number">02</div>
+                    <h3>Explore a possible invitation</h3>
+                    <p>
+                        Where a suitable host is available, discuss
+                        the experience, expectations, arrangements
+                        and any costs before deciding.
+                    </p>
+                </article>
+
+                <article>
+                    <div class="step-number">03</div>
+                    <h3>Arrive with understanding</h3>
+                    <p>
+                        Before a confirmed experience, receive guidance
+                        on the occasion, clothing, customs and your
+                        host’s preferences.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="hosts" id="hosts">
+            <svg class="host-watermark" aria-hidden="true">
+                <use href="#floral-mark" />
+            </svg>
+
+            <div class="container host-grid">
+                <div>
+                    <p class="eyebrow">For families & local hosts</p>
+                    <h2>Your traditions.<br>Your invitation.</h2>
+                    <p>
+                        Would you like to share a wedding celebration,
+                        a festival evening or a cultural meal with
+                        visitors from around the world?
+                    </p>
+                    <p>
+                        Help us shape a more personal way to experience
+                        India—on terms that respect you, your family
+                        and your community.
+                    </p>
+
+                    <a href="#enquire" class="btn btn-light" data-interest="Become a host">Express interest in hosting
+                        ↗</a>
+                </div>
+
+                <ul class="host-values">
+                    <li>
+                        <strong>You choose what to share</strong>
+                        <span>
+                            Your invitation should reflect your comfort,
+                            preferences and boundaries.
+                        </span>
+                    </li>
+                    <li>
+                        <strong>Clear expectations before the visit</strong>
+                        <span>
+                            Discuss guest numbers, activities, responsibilities
+                            and any compensation beforehand.
+                        </span>
+                    </li>
+                    <li>
+                        <strong>Respect comes first</strong>
+                        <span>
+                            Set preferences for privacy, photography,
+                            participation and personal spaces.
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section container" id="faq">
+            <div class="faq-grid">
+                <div class="section-heading">
+                    <p class="eyebrow">Before you say yes</p>
+                    <h2>A few thoughtful<br>answers.</h2>
+                </div>
+
+                <div>
+                    <details>
+                        <summary>Can I book an experience immediately?</summary>
+                        <p>
+                            Not yet. This website currently accepts expressions
+                            of interest rather than instant bookings.
+                            Host consent, availability and all arrangements
+                            must be confirmed before a booking is made.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Do I need to know the customs beforehand?</summary>
+                        <p>
+                            You do not need to be an expert. Bring curiosity
+                            and respect. Guidance should be specific to the
+                            host and occasion, rather than assuming every
+                            family follows the same traditions.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Can I take photographs or share my visit online?</summary>
+                        <p>
+                            Ask permission first. Respect your host’s wishes
+                            and those of anyone you photograph. Permission
+                            to take a photograph does not automatically
+                            include permission to publish it.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Can dietary or accessibility needs be accommodated?</summary>
+                        <p>
+                            Share your requirements when enquiring.
+                            Suitability and accommodations must be discussed
+                            and confirmed for the individual experience;
+                            they should not be assumed.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>What is included, and how much does it cost?</summary>
+                        <p>
+                            Prices are not published yet. Costs, transport,
+                            meals, clothing arrangements, inclusions,
+                            exclusions and cancellation terms should
+                            be clearly agreed before you commit.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact" id="enquire">
+            <div class="container contact-grid">
+                <div class="contact-copy">
+                    <p class="eyebrow">Start a conversation</p>
+                    <h2>Your invitation<br>begins here.</h2>
+
+                    <p>
+                        Planning a journey to India? Interested in becoming
+                        a host? Tell us a little about yourself and
+                        what you have in mind.
+                    </p>
+
+                    <p>
+                        We’re building AAHVAANN thoughtfully.
+                        An enquiry is an expression of interest,
+                        not a confirmed invitation or booking.
+                    </p>
+
+                    <div class="signature">
+                        With warmth,<br>AAHVAANN
+                    </div>
+                </div>
+
+                <form id="enquiry-form" action="https://formsubmit.co/ajax/aahvaann24@gmail.com" method="POST" data-email-form="true">
+                    <input type="hidden" name="_subject" value="AAHVAANN website enquiry">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="name">Your name *</label>
+                            <input id="name" name="name" autocomplete="name" maxlength="100" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email address *</label>
+                            <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="country">Country</label>
+                            <input id="country" name="country" autocomplete="country-name" maxlength="100"
+                                placeholder="Where are you based?">
+                        </div>
+
+                        <div class="field">
+                            <label for="interest">I’m interested in *</label>
+                            <select id="interest" name="interest" required>
+                                <option value="">Choose an option</option>
+                                <option>Indian weddings</option>
+                                <option>Festivals and traditions</option>
+                                <option>Food, family and culture</option>
+                                <option>Become a host</option>
+                                <option>Partnership or other enquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <label for="message">Tell us more *</label>
+                            <textarea id="message" name="message" maxlength="3000"
+                                placeholder="Share your preferred location, possible dates and interests. Please avoid sensitive personal information."
+                                required></textarea>
+                        </div>
+                    </div>
+
+                    <p class="form-note">
+                        This form prepares an email using your email app.
+                        Nothing is sent until you review and send it yourself.
+                    </p>
+
+                    <button class="btn" type="submit">
+                        Send my enquiry →
+                    </button>
+
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-row">
+                <a class="brand" href="#" aria-label="AAHVAANN home">
+                    <svg class="brand-mark" aria-hidden="true">
+                        <use href="#floral-mark" />
+                    </svg>
+                    <span>
+                        <span class="brand-name">AAHVAANN</span>
+                        <span class="brand-tagline">An Invitation to Belong</span>
+                    </span>
+                </a>
+
+                <div class="footer-meta">
+                    <p>Celebrations. Connections. Belonging.</p>
+                    <span>© <span id="year"></span> AAHVAANN.</span>
+                </div>
+            </div>
+
+            <div class="photo-credits">
+                Illustrative photography:
+                <a href="https://www.pexels.com/photo/elegant-indian-wedding-ceremony-with-bride-and-groom-32310179/"
+                    target="_blank" rel="noopener noreferrer">Fliqa India</a>,
+                <a href="https://www.pexels.com/photo/vibrant-holi-festival-celebration-in-india-33552203/"
+                    target="_blank" rel="noopener noreferrer">Mohit Sharma</a>,
+                <a href="https://www.pexels.com/photo/delicious-indian-cuisine-platter-with-variety-dishes-32083371/"
+                    target="_blank" rel="noopener noreferrer">Valeria Boltneva</a>
+                / Pexels. Images do not imply endorsement or participation.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add your business email before publishing.
+        const CONTACT_EMAIL = "";
+
+        const menuButton = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector("#nav-links");
+
+        function closeMenu() {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "Menu";
+        }
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = navigation.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.textContent = isOpen ? "Close" : "Menu";
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                navigation.classList.contains("open")
+            ) {
+                closeMenu();
+                menuButton.focus();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 760) closeMenu();
+        });
+
+        document.querySelectorAll("[data-interest]").forEach(link => {
+            link.addEventListener("click", () => {
+                document.querySelector("#interest").value =
+                    link.dataset.interest;
+            });
+        });
+
+        // Show a styled fallback instead of a broken image.
+        function showImageFallback(image) {
+            const parent = image.parentElement;
+
+            if (!parent || !parent.dataset.fallback) return;
+            if (parent.classList.contains("image-unavailable")) return;
+
+            image.hidden = true;
+            parent.classList.add("image-unavailable");
+
+            const message = document.createElement("span");
+            message.textContent = parent.dataset.fallback;
+            parent.appendChild(message);
+        }
+
+        document.querySelectorAll("img").forEach(image => {
+            image.addEventListener("error", () => {
+                showImageFallback(image);
+            });
+
+            if (image.complete && image.naturalWidth === 0) {
+                showImageFallback(image);
+            }
+        });
+
+        document.querySelector("#year").textContent =
+            new Date().getFullYear();
+
+        document.querySelector("#enquiry-form").addEventListener(
+            "submit",
+            event => {
+                event.preventDefault();
+
+                const status = document.querySelector("#form-status");
+
+                if (!CONTACT_EMAIL) {
+                    status.textContent =
+                        "This preview is not connected to a contact email yet. No enquiry has been sent.";
+                    return;
+                }
+
+                const data = new FormData(event.currentTarget);
+
+                const subject =
+                    `AAHVAANN enquiry: ${data.get("interest")}`;
+
+                const body = [
+                    `Name: ${data.get("name")}`,
+                    `Email: ${data.get("email")}`,
+                    `Country: ${data.get("country") || "Not provided"}`,
+                    `Interest: ${data.get("interest")}`,
+                    "",
+                    "Message:",
+                    data.get("message")
+                ].join("\n");
+
+                window.location.href =
+                    `mailto:${CONTACT_EMAIL}` +
+                    `?subject=${encodeURIComponent(subject)}` +
+                    `&body=${encodeURIComponent(body)}`;
+
+                status.textContent =
+                    "An email draft has been requested in your email app. Review and send it there to complete your enquiry. If nothing opens, check your email app configuration.";
+            }
+        );
+    </script>
+
+    <script src="forms.js" defer></script>
+</body>
+
+</html>

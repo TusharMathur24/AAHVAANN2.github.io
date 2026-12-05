@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Become a Host | AAHVAANN - An Invitation to Belong</title>
+
+    <meta name="description"
+        content="Welcome international travellers into your world. Become an AAHVAANN host and share Indian weddings, festivals, food and traditions.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* =================================
+           AAHVAANN HOST PAGE
+        ================================= */
+
+        :root {
+            --ivory: #FAF7F0;
+            --terracotta: #B65F45;
+            --deep-green: #244C3B;
+            --burgundy: #702D3C;
+            --gold: #C49A54;
+            --text-dark: #282821;
+            --text-medium: #68665D;
+            --border: #E8E0D4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--ivory);
+            color: var(--text-dark);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .host-container {
+            width: min(1200px, 90%);
+            margin: auto;
+        }
+
+        .host-section {
+            padding: 85px 0;
+        }
+
+        .host-eyebrow {
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .host-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 46px);
+            font-weight: 500;
+            line-height: 1.2;
+            margin: 0 0 18px;
+        }
+
+        .host-description {
+            color: var(--text-medium);
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .host-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 50px;
+            background: var(--terracotta);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .host-btn:hover {
+            background: #984A35;
+            transform: translateY(-2px);
+        }
+
+        /* =================================
+           NAVIGATION
+        ================================= */
+
+        .host-navbar {
+            background: var(--ivory);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .host-nav-inner {
+            width: min(1200px, 90%);
+            margin: auto;
+            min-height: 78px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .host-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--deep-green);
+            letter-spacing: 2px;
+        }
+
+        .host-logo span {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: var(--terracotta);
+            margin-top: -2px;
+        }
+
+        .host-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .host-nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .host-nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .host-nav-links .host-nav-cta {
+            padding: 12px 21px;
+            background: var(--deep-green);
+            color: white;
+            border-radius: 30px;
+        }
+
+        .host-nav-cta:hover {
+            background: #183B2B;
+            color: white !important;
+        }
+
+        .host-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 27px;
+            color: var(--deep-green);
+            cursor: pointer;
+        }
+
+        /* =================================
+           HERO
+        ================================= */
+
+        .host-hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(20, 29, 23, 0.82),
+                    rgba(20, 29, 23, 0.30)),
+                url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800') center/cover no-repeat;
+
+            color: white;
+        }
+
+        .host-hero-content {
+            max-width: 720px;
+            position: relative;
+            z-index: 2;
+            padding: 90px 0;
+        }
+
+        .host-hero .host-eyebrow {
+            color: #E7C78D;
+        }
+
+        .host-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 6vw, 68px);
+            font-weight: 500;
+            line-height: 1.12;
+            margin: 0 0 23px;
+        }
+
+        .host-hero p {
+            max-width: 580px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .host-hero .host-btn {
+            background: var(--gold);
+        }
+
+        .host-hero .host-btn:hover {
+            background: #AD8240;
+        }
+
+        .host-hero-note {
+            margin-top: 25px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* =================================
+           INTRODUCTION
+        ================================= */
+
+        .host-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .host-intro-image {
+            height: 470px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .host-intro-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .host-intro-content p {
+            color: var(--text-medium);
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .host-highlight {
+            margin-top: 25px;
+            padding: 20px;
+            border-left: 3px solid var(--gold);
+            background: #F1E9DC;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .host-highlight p {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--deep-green);
+            margin: 0;
+        }
+
+        /* =================================
+           HOSTING CATEGORIES
+        ================================= */
+
+        .host-categories {
+            background: #F1EADF;
+        }
+
+        .host-section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .host-category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .host-category-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .host-category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .host-category-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .host-category-content {
+            padding: 25px;
+        }
+
+        .host-category-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin: 0 0 12px;
+        }
+
+        .host-category-content p {
+            color: var(--text-medium);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .host-category-number {
+            color: var(--terracotta);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* =================================
+           HOSTING PROCESS
+        ================================= */
+
+        .host-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .host-process-card {
+            padding: 28px 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .host-process-number {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #F0E3D2;
+            color: var(--terracotta);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .host-process-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .host-process-card p {
+            color: var(--text-medium);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =================================
+           BENEFITS
+        ================================= */
+
+        .host-benefits {
+            background: var(--deep-green);
+            color: white;
+        }
+
+        .host-benefits .host-eyebrow {
+            color: #E7C78D;
+        }
+
+        .host-benefits .host-title {
+            color: white;
+        }
+
+        .host-benefits .host-description {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .host-benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .host-benefit-item {
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+        }
+
+        .host-benefit-icon {
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .host-benefit-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .host-benefit-item p {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =================================
+           TRUST AND SAFETY
+        ================================= */
+
+        .host-trust-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .host-trust-image {
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .host-trust-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .host-trust-list {
+            margin-top: 25px;
+        }
+
+        .host-trust-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .host-trust-check {
+            flex-shrink: 0;
+            width: 27px;
+            height: 27px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #E4EDE5;
+            color: var(--deep-green);
+            font-weight: 700;
+        }
+
+        .host-trust-item h4 {
+            margin: 0 0 6px;
+            font-size: 15px;
+        }
+
+        .host-trust-item p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* =================================
+           HOST APPLICATION FORM
+        ================================= */
+
+        .host-application {
+            background: #F1EADF;
+        }
+
+        .host-form-wrapper {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .host-form-intro {
+            position: sticky;
+            top: 110px;
+        }
+
+        .host-form-intro p {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.9;
+        }
+
+        .host-form-card {
+            background: white;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+        }
+
+        .host-form-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin: 0 0 10px;
+        }
+
+        .host-form-card>p {
+            color: var(--text-medium);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .host-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .host-form-group {
+            margin-bottom: 20px;
+        }
+
+        .host-form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 9px;
+        }
+
+        .host-form-group input,
+        .host-form-group select,
+        .host-form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--ivory);
+            outline: none;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .host-form-group input:focus,
+        .host-form-group select:focus,
+        .host-form-group textarea:focus {
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(182, 95, 69, 0.10);
+        }
+
+        .host-form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .host-form-group small {
+            display: block;
+            margin-top: 7px;
+            color: #888;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .host-checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .host-checkbox-group input {
+            margin-top: 3px;
+            accent-color: var(--terracotta);
+        }
+
+        .host-checkbox-group label {
+            color: var(--text-medium);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .host-form-submit {
+            width: 100%;
+        }
+
+        .host-form-disclaimer {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 17px;
+            text-align: center;
+        }
+
+        /* =================================
+           FAQ
+        ================================= */
+
+        .host-faq-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .host-faq-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 13px;
+            overflow: hidden;
+        }
+
+        .host-faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 23px;
+            background: none;
+            border: none;
+            text-align: left;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .host-faq-question span:last-child {
+            color: var(--terracotta);
+            font-size: 22px;
+        }
+
+        .host-faq-answer {
+            display: none;
+            padding: 0 23px 22px;
+            color: var(--text-medium);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .host-faq-item.active .host-faq-answer {
+            display: block;
+        }
+
+        /* =================================
+           FINAL CTA
+        ================================= */
+
+        .host-final-cta {
+            padding: 75px 25px;
+            background:
+                linear-gradient(rgba(37, 43, 34, 0.85), rgba(37, 43, 34, 0.85)),
+                url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1500') center/cover no-repeat;
+            text-align: center;
+            color: white;
+        }
+
+        .host-final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 45px);
+            font-weight: 500;
+            margin: 0 0 15px;
+        }
+
+        .host-final-cta p {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =================================
+           FOOTER
+        ================================= */
+
+        .host-footer {
+            padding: 55px 0 25px;
+            background: #202D25;
+            color: white;
+        }
+
+        .host-footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 40px;
+        }
+
+        .host-footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 2px;
+            margin: 0 0 15px;
+        }
+
+        .host-footer-brand p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 330px;
+        }
+
+        .host-footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 500;
+            margin: 0 0 20px;
+        }
+
+        .host-footer-column a {
+            display: block;
+            margin-bottom: 13px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.68);
+            transition: 0.3s;
+        }
+
+        .host-footer-column a:hover {
+            color: #E7C78D;
+        }
+
+        .host-footer-bottom {
+            padding-top: 23px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN
+        ================================= */
+
+        @media(max-width: 900px) {
+
+            .host-intro,
+            .host-trust-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .host-category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .host-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .host-form-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .host-form-intro {
+                position: static;
+            }
+
+            .host-benefit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .host-footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .host-footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .host-container {
+                width: 92%;
+            }
+
+            .host-section {
+                padding: 60px 0;
+            }
+
+            .host-menu-toggle {
+                display: block;
+            }
+
+            .host-nav-links {
+                display: none;
+                position: absolute;
+                top: 78px;
+                left: 0;
+                width: 100%;
+                padding: 25px 5%;
+                background: var(--ivory);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+
+            .host-nav-links.active {
+                display: flex;
+            }
+
+            .host-hero {
+                min-height: 480px;
+            }
+
+            .host-hero-content {
+                padding: 70px 0;
+            }
+
+            .host-hero h1 {
+                font-size: 43px;
+            }
+
+            .host-hero p {
+                font-size: 14px;
+            }
+
+            .host-intro-image,
+            .host-trust-image {
+                height: 300px;
+            }
+
+            .host-category-grid,
+            .host-process-grid,
+            .host-benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .host-form-card {
+                padding: 23px;
+            }
+
+            .host-form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .host-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .host-footer-brand {
+                grid-column: auto;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <style>
+        .form-status { margin-top: 14px; line-height: 1.5; color: #35513d; }
+        .form-status:empty { display: none; }
+        button:disabled { opacity: .65; cursor: wait; }
+    </style>
+</head>
+
+<body>
+
+    <!-- =================================
+         NAVIGATION
+    ================================= -->
+
+    <header class="host-navbar">
+
+        <div class="host-nav-inner">
+
+            <a href="index.html" class="host-logo">
+                AAHVAANN
+                <span>AN INVITATION TO BELONG</span>
+            </a>
+
+            <button class="host-menu-toggle" id="hostMenuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="host-nav-links" id="hostNavLinks">
+
+                <a href="index.html">Home</a>
+                <a href="weddings.html">Weddings</a>
+                <a href="festivals.html">Festivals</a>
+                <a href="culture.html">Culture</a>
+                <a href="#host-faq">FAQs</a>
+
+                <a href="#host-application" class="host-nav-cta">
+                    Become a Host
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         HERO SECTION
+    ================================= -->
+
+    <section class="host-hero">
+
+        <div class="host-container">
+
+            <div class="host-hero-content">
+
+                <span class="host-eyebrow">
+                    Share Your World With The World
+                </span>
+
+                <h1>
+                    Your Traditions.<br>
+                    Their Unforgettable Memories.
+                </h1>
+
+                <p>
+                    Every Indian family has a story worth sharing.
+                    Open your doors to international travellers and
+                    let them experience the warmth, traditions and
+                    celebrations that make India special.
+                </p>
+
+                <a href="#host-application" class="host-btn">
+                    Become a Host →
+                </a>
+
+                <div class="host-hero-note">
+                    A simple expression of interest. No automatic listing or commitment.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         INTRODUCTION
+    ================================= -->
+
+    <section class="host-section">
+
+        <div class="host-container host-intro">
+
+            <div class="host-intro-image">
+
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1000"
+                    alt="Indian family celebration">
+
+            </div>
+
+            <div class="host-intro-content">
+
+                <span class="host-eyebrow">
+                    Why Become a Host?
+                </span>
+
+                <h2 class="host-title">
+                    Hospitality Is Not Just What We Do.
+                    It Is Who We Are.
+                </h2>
+
+                <p>
+                    In India, guests are welcomed with open hearts.
+                    From sharing a home-cooked meal to celebrating
+                    a wedding together, our culture is built around
+                    connection and togetherness.
+                </p>
+
+                <p>
+                    AAHVAANN brings this spirit to international
+                    travellers by connecting them with Indian
+                    families and local hosts who wish to share
+                    authentic cultural experiences.
+                </p>
+
+                <p>
+                    You don't need a hotel or a professional event
+                    setup. You simply need a genuine experience
+                    that you are comfortable sharing.
+                </p>
+
+                <div class="host-highlight">
+                    <p>
+                        "Don't just invite someone into your home.
+                        Invite them into your culture."
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         HOSTING CATEGORIES
+    ================================= -->
+
+    <section class="host-section host-categories">
+
+        <div class="host-container">
+
+            <div class="host-section-heading">
+
+                <span class="host-eyebrow">
+                    What Can You Host?
+                </span>
+
+                <h2 class="host-title">
+                    Share What Makes Your India Special
+                </h2>
+
+                <p class="host-description">
+                    Whether it's a grand celebration or a simple
+                    everyday tradition, every experience has
+                    something beautiful to offer.
+                </p>
+
+            </div>
+
+
+            <div class="host-category-grid">
+
+                <!-- WEDDINGS -->
+
+                <div class="host-category-card">
+
+                    <img src="https://i.pinimg.com/1200x/98/58/78/985878e930c9902dff6978525249ec99.jpg"
+                        alt="Traditional wedding celebration">
+
+                    <div class="host-category-content">
+
+                        <span class="host-category-number">01 / WEDDINGS</span>
+
+                        <h3>Indian Weddings</h3>
+
+                        <p>
+                            Invite travellers to selected wedding
+                            celebrations, ceremonies and traditions
+                            with the consent of the host family
+                            and people involved.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FESTIVALS -->
+
+                <div class="host-category-card">
+
+                    <img src="https://i.pinimg.com/736x/4f/01/d0/4f01d0216aee7ba3aa00b1e5502e41dc.jpg"
+                        alt="Indian festival celebration">
+
+                    <div class="host-category-content">
+
+                        <span class="host-category-number">02 / FESTIVALS</span>
+
+                        <h3>Festivals & Traditions</h3>
+
+                        <p>
+                            Share the joy of Holi, Diwali, Navratri
+                            and regional festivals through
+                            respectful, locally hosted experiences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOD AND CULTURE -->
+
+                <div class="host-category-card">
+
+                    <img src="https://i.pinimg.com/736x/2b/55/26/2b55263901a0afedf491b32b950257e5.jpg"
+                        alt="Traditional Indian food">
+
+                    <div class="host-category-content">
+
+                        <span class="host-category-number">03 / CULTURE</span>
+
+                        <h3>Food, Family & Culture</h3>
+
+                        <p>
+                            Welcome guests into regional food,
+                            family conversations, local customs
+                            and everyday Indian traditions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         HOSTING PROCESS
+    ================================= -->
+
+    <section class="host-section">
+
+        <div class="host-container">
+
+            <div class="host-section-heading">
+
+                <span class="host-eyebrow">
+                    The Process
+                </span>
+
+                <h2 class="host-title">
+                    Becoming a Host Is Simple
+                </h2>
+
+                <p class="host-description">
+                    We believe in building genuine connections.
+                    Here's how your journey with AAHVAANN begins.
+                </p>
+
+            </div>
+
+
+            <div class="host-process-grid">
+
+                <div class="host-process-card">
+
+                    <div class="host-process-number">01</div>
+
+                    <h3>Share Your Interest</h3>
+
+                    <p>
+                        Fill out the host application form and
+                        tell us about yourself, your location
+                        and the experience you wish to offer.
+                    </p>
+
+                </div>
+
+
+                <div class="host-process-card">
+
+                    <div class="host-process-number">02</div>
+
+                    <h3>Application Review</h3>
+
+                    <p>
+                        Our team reviews your application and
+                        gets in touch to understand your
+                        experience and expectations.
+                    </p>
+
+                </div>
+
+
+                <div class="host-process-card">
+
+                    <div class="host-process-number">03</div>
+
+                    <h3>Experience Planning</h3>
+
+                    <p>
+                        We discuss guest expectations, participation
+                        boundaries, schedules and other important
+                        details with you.
+                    </p>
+
+                </div>
+
+
+                <div class="host-process-card">
+
+                    <div class="host-process-number">04</div>
+
+                    <h3>Welcome Your Guests</h3>
+
+                    <p>
+                        Once approved and mutually agreed,
+                        your experience can be prepared for
+                        interested travellers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         BENEFITS
+    ================================= -->
+
+    <section class="host-section host-benefits">
+
+        <div class="host-container">
+
+            <div class="host-section-heading">
+
+                <span class="host-eyebrow">
+                    The AAHVAANN Difference
+                </span>
+
+                <h2 class="host-title">
+                    More Than Just Hosting
+                </h2>
+
+                <p class="host-description">
+                    Create meaningful connections while sharing
+                    the traditions and experiences that matter to you.
+                </p>
+
+            </div>
+
+
+            <div class="host-benefit-grid">
+
+                <div class="host-benefit-item">
+
+                    <div class="host-benefit-icon">✦</div>
+
+                    <h3>Share Your Heritage</h3>
+
+                    <p>
+                        Introduce international visitors to your
+                        traditions, local customs and way of life.
+                    </p>
+
+                </div>
+
+
+                <div class="host-benefit-item">
+
+                    <div class="host-benefit-icon">♡</div>
+
+                    <h3>Build Global Connections</h3>
+
+                    <p>
+                        Meet people from different countries and
+                        create friendships through cultural exchange.
+                    </p>
+
+                </div>
+
+
+                <div class="host-benefit-item">
+
+                    <div class="host-benefit-icon">✧</div>
+
+                    <h3>Host on Your Terms</h3>
+
+                    <p>
+                        Decide what you are comfortable sharing,
+                        who can participate and what boundaries
+                        should be respected.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         TRUST AND SAFETY
+    ================================= -->
+
+    <section class="host-section">
+
+        <div class="host-container host-trust-grid">
+
+            <div class="host-trust-image">
+
+                <img src="https://i.pinimg.com/736x/11/38/aa/1138aa9fee131396089d3e97538d049b.jpg"
+                    alt="People enjoying a shared cultural experience">
+
+            </div>
+
+
+            <div>
+
+                <span class="host-eyebrow">
+                    Trust Comes First
+                </span>
+
+                <h2 class="host-title">
+                    Your Home. Your Culture. Your Rules.
+                </h2>
+
+                <p class="host-description">
+                    AAHVAANN believes that cultural exchange
+                    should always be built on mutual respect,
+                    comfort and consent.
+                </p>
+
+
+                <div class="host-trust-list">
+
+                    <div class="host-trust-item">
+
+                        <div class="host-trust-check">✓</div>
+
+                        <div>
+                            <h4>Consent Comes First</h4>
+
+                            <p>
+                                Guests participate only in activities
+                                that you and the relevant participants
+                                have agreed to share.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="host-trust-item">
+
+                        <div class="host-trust-check">✓</div>
+
+                        <div>
+                            <h4>Respect for Privacy</h4>
+
+                            <p>
+                                Personal spaces, private ceremonies,
+                                photographs and family boundaries
+                                must be respected.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="host-trust-item">
+
+                        <div class="host-trust-check">✓</div>
+
+                        <div>
+                            <h4>Clear Expectations</h4>
+
+                            <p>
+                                Experience details, schedules,
+                                participation rules and any applicable
+                                charges should be communicated clearly.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="host-trust-item">
+
+                        <div class="host-trust-check">✓</div>
+
+                        <div>
+                            <h4>Application Review</h4>
+
+                            <p>
+                                Every expression of interest is
+                                reviewed before any experience
+                                is considered for publication.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         HOST APPLICATION FORM
+    ================================= -->
+
+    <section class="host-section host-application" id="host-application">
+
+        <div class="host-container host-form-wrapper">
+
+
+            <div class="host-form-intro">
+
+                <span class="host-eyebrow">
+                    Start Your Journey
+                </span>
+
+                <h2 class="host-title">
+                    Let's Hear Your Story.
+                </h2>
+
+                <p>
+                    Interested in becoming an AAHVAANN host?
+
+                    Tell us a little about yourself, your family
+                    or community, and the cultural experiences
+                    you would like to share.
+                </p>
+
+                <p>
+                    Our team will review your details and
+                    contact you if there is a suitable opportunity
+                    to take the conversation forward.
+                </p>
+
+                <div class="host-highlight">
+
+                    <p>
+                        Your application is the beginning
+                        of a conversation, not an automatic
+                        listing or booking confirmation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="host-form-card">
+
+                <h3>Host Expression of Interest</h3>
+
+                <p>
+                    Please provide the following information.
+                    Fields marked with * are required.
+                </p>
+
+
+                <form id="hostApplicationForm" action="https://formsubmit.co/ajax/aahvaann24@gmail.com" method="POST" data-email-form="true">
+                    <input type="hidden" name="_subject" value="AAHVAANN host application">
+                    <input type="hidden" name="_template" value="table">
+
+
+                    <div class="host-form-row">
+
+                        <div class="host-form-group">
+
+                            <label for="hostName">
+                                Full Name *
+                            </label>
+
+                            <input type="text" id="hostName" name="hostName" placeholder="Your full name"
+                                autocomplete="name" required>
+
+                        </div>
+
+
+                        <div class="host-form-group">
+
+                            <label for="familyName">
+                                Family / Group Name
+                            </label>
+
+                            <input type="text" id="familyName" name="familyName" placeholder="Optional">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="host-form-row">
+
+                        <div class="host-form-group">
+
+                            <label for="hostEmail">
+                                Email Address *
+                            </label>
+
+                            <input type="email" id="hostEmail" name="hostEmail" placeholder="you@example.com"
+                                autocomplete="email" required>
+
+                        </div>
+
+
+                        <div class="host-form-group">
+
+                            <label for="hostPhone">
+                                Phone Number *
+                            </label>
+
+                            <input type="tel" id="hostPhone" name="hostPhone" placeholder="Your contact number"
+                                autocomplete="tel" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="host-form-row">
+
+                        <div class="host-form-group">
+
+                            <label for="hostCity">
+                                City *
+                            </label>
+
+                            <input type="text" id="hostCity" name="hostCity" placeholder="e.g. Jaipur"
+                                autocomplete="address-level2" required>
+
+                        </div>
+
+
+                        <div class="host-form-group">
+
+                            <label for="hostState">
+                                State *
+                            </label>
+
+                            <input type="text" id="hostState" name="hostState" placeholder="e.g. Rajasthan"
+                                autocomplete="address-level1" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="host-form-group">
+
+                        <label for="hostType">
+                            What would you like to host? *
+                        </label>
+
+                        <select id="hostType" name="hostType" required>
+
+                            <option value="">
+                                Select an experience
+                            </option>
+
+                            <option value="Indian Weddings">
+                                Indian Weddings
+                            </option>
+
+                            <option value="Festivals and Traditions">
+                                Festivals & Traditions
+                            </option>
+
+                            <option value="Food, Family and Culture">
+                                Food, Family & Culture
+                            </option>
+
+                            <option value="Multiple Experiences">
+                                Multiple Experiences
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="host-form-group">
+
+                        <label for="hostExperience">
+                            Tell us about your experience *
+                        </label>
+
+                        <textarea id="hostExperience" name="hostExperience"
+                            placeholder="Describe your family, traditions, celebrations or the cultural experience you would like to share..."
+                            required></textarea>
+
+                        <small>
+                            Help us understand what makes your
+                            experience unique.
+                        </small>
+
+                    </div>
+
+
+                    <div class="host-form-group">
+
+                        <label for="hostAvailability">
+                            When would you generally be available?
+                        </label>
+
+                        <select id="hostAvailability" name="hostAvailability">
+
+                            <option value="">
+                                Select availability
+                            </option>
+
+                            <option value="Weekends">
+                                Weekends
+                            </option>
+
+                            <option value="Weekdays">
+                                Weekdays
+                            </option>
+
+                            <option value="Specific Festivals">
+                                During specific festivals
+                            </option>
+
+                            <option value="Specific Wedding Dates">
+                                During specific wedding dates
+                            </option>
+
+                            <option value="Flexible">
+                                Flexible availability
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="host-form-group">
+
+                        <label for="hostCapacity">
+                            How many guests could you comfortably accommodate?
+                        </label>
+
+                        <select id="hostCapacity" name="hostCapacity">
+
+                            <option value="">
+                                Select guest capacity
+                            </option>
+
+                            <option value="1-2 guests">1–2 guests</option>
+                            <option value="3-5 guests">3–5 guests</option>
+                            <option value="6-10 guests">6–10 guests</option>
+                            <option value="10+ guests">10+ guests</option>
+                            <option value="Depends on experience">Depends on experience</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="host-form-group">
+
+                        <label for="hostReferral">
+                            How did you hear about AAHVAANN?
+                        </label>
+
+                        <select id="hostReferral" name="hostReferral">
+
+                            <option value="">
+                                Select an option
+                            </option>
+
+                            <option value="Instagram">Instagram</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="Friends or Family">Friends or Family</option>
+                            <option value="Website">Website</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="host-checkbox-group">
+
+                        <input type="checkbox" id="hostConsent" name="hostConsent" required>
+
+                        <label for="hostConsent">
+                            I agree that AAHVAANN may contact me
+                            regarding my hosting application. I
+                            understand that submitting this form
+                            does not guarantee approval, publication
+                            or booking.
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="host-btn host-form-submit">
+
+                        Submit Host Application →
+
+                    </button>
+
+
+                    <p class="host-form-disclaimer">
+                        Your information will be used to review
+                        your hosting interest and contact you.
+                        Do not include sensitive personal information.
+                    </p>
+
+                
+                    <p class="form-status" id="host-form-status" role="status" aria-live="polite"></p>
+</form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FAQ
+    ================================= -->
+
+    <section class="host-section" id="host-faq">
+
+        <div class="host-container">
+
+            <div class="host-section-heading">
+
+                <span class="host-eyebrow">
+                    Frequently Asked Questions
+                </span>
+
+                <h2 class="host-title">
+                    Things You May Want to Know
+                </h2>
+
+            </div>
+
+
+            <div class="host-faq-container">
+
+
+                <div class="host-faq-item">
+
+                    <button class="host-faq-question">
+                        Do I need to be a professional event organiser?
+                        <span>+</span>
+                    </button>
+
+                    <div class="host-faq-answer">
+                        No. AAHVAANN is about authentic cultural
+                        experiences. You can be an individual,
+                        family or local community interested in
+                        sharing traditions and celebrations.
+                    </div>
+
+                </div>
+
+
+                <div class="host-faq-item">
+
+                    <button class="host-faq-question">
+                        Can I host international guests at my wedding?
+                        <span>+</span>
+                    </button>
+
+                    <div class="host-faq-answer">
+                        Yes, provided the relevant family members,
+                        event organisers and people involved give
+                        their consent. Guest participation and
+                        access must be agreed upon beforehand.
+                    </div>
+
+                </div>
+
+
+                <div class="host-faq-item">
+
+                    <button class="host-faq-question">
+                        Do I have to host guests at my home?
+                        <span>+</span>
+                    </button>
+
+                    <div class="host-faq-answer">
+                        No. Experiences can take place at suitable
+                        homes, venues, community spaces or other
+                        mutually agreed locations.
+                    </div>
+
+                </div>
+
+
+                <div class="host-faq-item">
+
+                    <button class="host-faq-question">
+                        Is there a registration fee?
+                        <span>+</span>
+                    </button>
+
+                    <div class="host-faq-answer">
+                        Please contact the AAHVAANN team for
+                        information about any applicable hosting
+                        arrangements, fees or commercial terms.
+                        These will be discussed before any
+                        experience is confirmed.
+                    </div>
+
+                </div>
+
+
+                <div class="host-faq-item">
+
+                    <button class="host-faq-question">
+                        Does submitting the form mean I am approved?
+                        <span>+</span>
+                    </button>
+
+                    <div class="host-faq-answer">
+                        No. Submission is only an expression of
+                        interest. Our team will review your
+                        application, discuss details and decide
+                        whether the experience is suitable.
+                    </div>
+
+                </div>
+
+
+                <div class="host-faq-item">
+
+                    <button class="host-faq-question">
+                        Can I decide what guests are allowed to experience?
+                        <span>+</span>
+                    </button>
+
+                    <div class="host-faq-answer">
+                        Absolutely. Hosts retain control over
+                        what they are comfortable sharing.
+                        Private ceremonies, family spaces and
+                        personal traditions must always be
+                        respected.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FINAL CTA
+    ================================= -->
+
+    <section class="host-final-cta">
+
+        <div class="host-container">
+
+            <span class="host-eyebrow" style="color:#E7C78D;">
+                An Invitation to Belong
+            </span>
+
+            <h2>
+                The World Is Waiting to Experience India.
+            </h2>
+
+            <p>
+                Your traditions, your stories and your hospitality
+                can create memories that travellers carry with them
+                for a lifetime.
+            </p>
+
+            <a href="#host-application" class="host-btn">
+                Start Your Hosting Journey →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER
+    ================================= -->
+
+    <footer class="host-footer">
+
+        <div class="host-container">
+
+            <div class="host-footer-grid">
+
+
+                <div class="host-footer-brand">
+
+                    <h2>AAHVAANN</h2>
+
+                    <p>
+                        Don't just visit India. Be a part of India.
+
+                        Connecting international travellers with
+                        Indian families, traditions and authentic
+                        cultural experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="host-footer-column">
+
+                    <h4>Explore</h4>
+
+                    <a href="index.html">Home</a>
+                    <a href="weddings.html">Indian Weddings</a>
+                    <a href="festivals.html">Festivals</a>
+                    <a href="culture.html">Food & Culture</a>
+
+                </div>
+
+
+                <div class="host-footer-column">
+
+                    <h4>Get Involved</h4>
+
+                    <a href="#host-application">Become a Host</a>
+                    <a href="#host-faq">FAQs</a>
+                    <a href="index.html">Our Story</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="host-footer-bottom">
+
+                © <span id="hostYear"></span> AAHVAANN.
+                All Rights Reserved.
+
+                <br><br>
+
+                An Invitation to Belong.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+        // Mobile navigation
+
+        const menuToggle =
+            document.getElementById("hostMenuToggle");
+
+        const navLinks =
+            document.getElementById("hostNavLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen =
+                navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent =
+                isOpen ? "✕" : "☰";
+
+        });
+
+
+        // Close mobile menu after clicking a link
+
+        document.querySelectorAll(
+            ".host-nav-links a"
+        ).forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        // FAQ accordion
+
+        document.querySelectorAll(
+            ".host-faq-question"
+        ).forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const currentItem =
+                    this.closest(".host-faq-item");
+
+                const wasActive =
+                    currentItem.classList.contains("active");
+
+                document.querySelectorAll(
+                    ".host-faq-item"
+                ).forEach(function (item) {
+
+                    item.classList.remove("active");
+
+                    item.querySelector(
+                        ".host-faq-question span"
+                    ).textContent = "+";
+
+                });
+
+                if (!wasActive) {
+
+                    currentItem.classList.add("active");
+
+                    this.querySelector(
+                        "span"
+                    ).textContent = "−";
+
+                }
+
+            });
+
+        });
+
+
+        // Footer year
+
+        document.getElementById("hostYear")
+            .textContent = new Date().getFullYear();
+
+
+        // Host application form
+
+        // Replace this with your actual business email
+        const CONTACT_EMAIL = "aahvaann24@gmail.com";
+
+
+        document.getElementById(
+            "hostApplicationForm"
+        ).addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            if (!this.reportValidity()) {
+                return;
+            }
+
+            const formData = new FormData(this);
+
+            const name =
+                formData.get("hostName");
+
+            const email =
+                formData.get("hostEmail");
+
+            const phone =
+                formData.get("hostPhone");
+
+            const family =
+                formData.get("familyName") || "Not provided";
+
+            const city =
+                formData.get("hostCity");
+
+            const state =
+                formData.get("hostState");
+
+            const type =
+                formData.get("hostType");
+
+            const experience =
+                formData.get("hostExperience");
+
+            const availability =
+                formData.get("hostAvailability") || "Not specified";
+
+            const capacity =
+                formData.get("hostCapacity") || "Not specified";
+
+            const referral =
+                formData.get("hostReferral") || "Not specified";
+
+
+            const subject =
+                "AAHVAANN Host Application - " + name;
+
+
+            const body = `
+AAHVAANN - HOST EXPRESSION OF INTEREST
+
+PERSONAL INFORMATION
+
+Full Name: ${name}
+Family / Group Name: ${family}
+Email: ${email}
+Phone: ${phone}
+
+LOCATION
+
+City: ${city}
+State: ${state}
+
+HOSTING DETAILS
+
+Experience Category: ${type}
+
+Experience Description:
+${experience}
+
+Availability: ${availability}
+Guest Capacity: ${capacity}
+
+Referral Source: ${referral}
+
+Consent: Yes
+
+--------------------------------
+Submitted through AAHVAANN website.
+This is an expression of interest,
+not an approved host listing.
+            `;
+
+
+            const mailtoLink =
+                "mailto:" + CONTACT_EMAIL +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+
+            window.location.href = mailtoLink;
+
+        });
+
+    </script>
+
+    <script src="forms.js" defer></script>
+</body>
+
+</html>

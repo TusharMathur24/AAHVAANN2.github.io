@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#512333">
+
+    <title>Indian Wedding Invitations — AAHVAANN</title>
+
+    <meta name="description"
+        content="Explore Indian wedding invitations with AAHVAANN. Discover celebrations, understand the arrangements and enquire about participating as an invited guest.">
+
+    <!-- Shared styling from your homepage -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Do not load the homepage script.js on this page. -->
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .wedding-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 440px;
+            overflow: hidden;
+            background: #341722;
+            color: white;
+        }
+
+        .wedding-hero>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+        }
+
+        .wedding-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(35, 15, 24, .9),
+                    rgba(35, 15, 24, .6) 55%,
+                    rgba(35, 15, 24, .25));
+        }
+
+        .wedding-hero-content {
+            position: relative;
+            z-index: 1;
+            padding-block: 65px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 28px;
+            color: #e7d4ca;
+            font-size: .74rem;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+        }
+
+        .wedding-hero .eyebrow {
+            color: #e6c38b;
+        }
+
+        .wedding-hero h1 {
+            margin-bottom: 20px;
+            font-size: clamp(3rem, 5.6vw, 5rem);
+        }
+
+        .wedding-hero h1 em {
+            color: #ead0a7;
+        }
+
+        .wedding-hero-description {
+            max-width: 540px;
+            margin-bottom: 0;
+            color: #efdfd8;
+            font-size: .96rem;
+        }
+
+        .demo-banner {
+            padding: 15px 0;
+            border-bottom: 1px solid #e4d6bf;
+            background: #f5ead6;
+            color: #665033;
+            font-size: .78rem;
+        }
+
+        .demo-banner p {
+            margin: 0;
+        }
+
+        .listing-section {
+            padding-block: 65px 85px;
+        }
+
+        .listing-toolbar {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr auto;
+            align-items: end;
+            gap: 16px;
+            padding: 24px;
+            border: 1px solid var(--line, #e9e0d6);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .listing-toolbar label {
+            font-size: .73rem;
+            font-weight: 600;
+        }
+
+        .listing-toolbar input,
+        .listing-toolbar select {
+            min-height: 49px;
+        }
+
+        .listing-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0 22px;
+        }
+
+        .listing-summary p {
+            margin: 0;
+            color: var(--muted, #766e68);
+            font-size: .81rem;
+        }
+
+        .clear-filters {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--wine, #512333);
+            font-size: .8rem;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .wedding-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .wedding-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--line, #e9e0d6);
+            border-radius: 14px;
+            background: white;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .wedding-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #342d2c0d;
+        }
+
+        .wedding-photo {
+            position: relative;
+            height: 265px;
+            overflow: hidden;
+            background: #d7bba8;
+        }
+
+        .wedding-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .demo-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 10px;
+            border-radius: 30px;
+            background: #fff8ed;
+            color: #734d22;
+            font-size: .63rem;
+            font-weight: 700;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            padding: 3px 7px;
+            border-radius: 3px;
+            background: #0008;
+            color: white;
+            font-size: .58rem;
+        }
+
+        .wedding-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .wedding-location {
+            margin-bottom: 10px;
+            color: var(--terracotta, #ac6049);
+            font-size: .71rem;
+            font-weight: 650;
+        }
+
+        .wedding-body h2 {
+            margin-bottom: 13px;
+            font-size: 1.55rem;
+            letter-spacing: -.025em;
+        }
+
+        .wedding-description {
+            color: var(--muted, #766e68);
+            font-size: .86rem;
+        }
+
+        .wedding-meta {
+            display: grid;
+            gap: 9px;
+            margin-block: 3px 20px;
+            padding-block: 14px;
+            border-block: 1px solid var(--line, #e9e0d6);
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: .72rem;
+        }
+
+        .meta-row span {
+            color: var(--muted, #766e68);
+        }
+
+        .meta-row strong {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .wedding-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .wedding-tags span {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #f7f2eb;
+            color: var(--muted, #766e68);
+            font-size: .62rem;
+        }
+
+        .wedding-body .button {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .empty-state {
+            padding: 55px 25px;
+            border: 1px dashed #cdbca9;
+            border-radius: 12px;
+            text-align: center;
+            background: #f7f0e7;
+        }
+
+        .empty-state h2 {
+            font-size: 1.8rem;
+        }
+
+        .empty-state p {
+            color: var(--muted, #766e68);
+        }
+
+        .wedding-guidance {
+            padding-block: 65px;
+            border-block: 1px solid var(--line, #e9e0d6);
+            background: #f0e9df;
+        }
+
+        .guidance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 30px;
+        }
+
+        .guidance-grid h3 {
+            font-size: 1.3rem;
+        }
+
+        .guidance-grid p {
+            color: var(--muted, #766e68);
+            font-size: .86rem;
+        }
+
+        .wedding-cta {
+            padding-block: 65px;
+            text-align: center;
+        }
+
+        .wedding-cta p {
+            max-width: 550px;
+            margin-inline: auto;
+            color: var(--muted, #766e68);
+        }
+
+        .wedding-dialog {
+            width: min(680px, calc(100% - 32px));
+            max-height: calc(100dvh - 40px);
+            padding: 0;
+            overflow: auto;
+            border: 1px solid #e9e0d6;
+            border-radius: 16px;
+            background: #fbf8f3;
+            color: #342d2c;
+        }
+
+        .wedding-dialog::backdrop {
+            background: rgba(28, 15, 20, .7);
+        }
+
+        .wedding-dialog-content {
+            position: relative;
+            padding: 38px;
+        }
+
+        .wedding-dialog-content h2 {
+            padding-right: 25px;
+            font-size: 2rem;
+        }
+
+        .wedding-dialog-content h3 {
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+
+        .wedding-dialog-content ul {
+            padding-left: 20px;
+            color: #766e68;
+            font-size: .88rem;
+        }
+
+        .wedding-dialog-content li {
+            margin-bottom: 8px;
+        }
+
+        .dialog-demo-notice {
+            padding: 12px 15px;
+            border: 1px solid #e3d1b4;
+            border-radius: 6px;
+            background: #f5ead6;
+            color: #665033;
+            font-size: .76rem;
+        }
+
+        .listing-enquiry-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9e0d6;
+        }
+
+        .listing-enquiry-form .button {
+            margin-top: 15px;
+        }
+
+        .wedding-footer {
+            padding-block: 28px;
+            border-top: 1px solid #e9e0d6;
+            background: #341722;
+            color: #e4d0d5;
+            font-size: .73rem;
+        }
+
+        .wedding-footer-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 1000px) {
+            .wedding-grid {
+                gap: 16px;
+            }
+
+            .wedding-body {
+                padding: 22px;
+            }
+
+            .listing-toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .wedding-hero {
+                min-height: 400px;
+            }
+
+            .wedding-grid,
+            .guidance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wedding-photo {
+                height: 310px;
+            }
+
+            .listing-section {
+                padding-block: 45px 60px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .listing-toolbar {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .wedding-dialog-content {
+                padding: 35px 24px 25px;
+            }
+
+            .wedding-photo {
+                height: 270px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement">
+        AAHVAANN — An Invitation to Belong
+    </div>
+
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+
+            <a class="brand" href="index.html" aria-label="AAHVAANN home">
+                <span class="brand-icon" aria-hidden="true">❋</span>
+                <span>
+                    <span class="brand-name">AAHVAANN</span>
+                    <span class="brand-tagline">An Invitation to Belong</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+                Menu
+            </button>
+
+            <div class="nav-links" id="navigation">
+                <a href="index.html">Home</a>
+                <a href="wedding.html" aria-current="page">Weddings</a>
+                <a href="festivals.html">Festivals</a>
+                <a href="culture.html">Food & culture</a>
+                <a class="button button-small" href="index.html#enquire">
+                    Enquire ↗
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="wedding-hero" aria-labelledby="page-title">
+            <img src="https://i.pinimg.com/736x/95/1e/76/951e76ed5b10c3b2a9587039cb4eac57.jpg"
+                alt="An Indian wedding ceremony" fetchpriority="high">
+
+            <div class="container wedding-hero-content">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Indian weddings</span>
+                </nav>
+
+                <p class="eyebrow">A shared celebration</p>
+
+                <h1 id="page-title">
+                    Indian weddings.<br>
+                    <em>A personal invitation.</em>
+                </h1>
+
+                <p class="wedding-hero-description">
+                    Explore wedding celebrations and the possibility of
+                    attending as an invited guest—with the family’s consent,
+                    clear arrangements and respect for their traditions.
+                </p>
+            </div>
+        </section>
+
+        <div class="demo-banner">
+            <div class="container">
+                <p>
+                    <strong>Demo preview:</strong>
+                    The listings below are fictional examples.
+                    Their future dates are generated for demonstration.
+                    No real weddings, hosts or guest places are advertised.
+                </p>
+            </div>
+        </div>
+
+        <section class="listing-section container" aria-labelledby="listing-heading">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Explore the invitations</p>
+                    <h2 id="listing-heading">Upcoming wedding listings</h2>
+                </div>
+
+                <p class="section-intro">
+                    Filter the demo collection by destination and date.
+                    Replace these examples with your actual host-approved listings.
+                </p>
+            </div>
+
+            <form class="listing-toolbar" id="filter-form">
+                <div class="field">
+                    <label for="location-filter">Destination</label>
+                    <select id="location-filter">
+                        <option value="all">All destinations</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Udaipur">Udaipur</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="date-filter">On or after</label>
+                    <input id="date-filter" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="sort-filter">Sort by</label>
+                    <select id="sort-filter">
+                        <option value="soonest">Soonest first</option>
+                        <option value="latest">Latest first</option>
+                    </select>
+                </div>
+
+                <button class="button" type="submit">Find weddings →</button>
+            </form>
+
+            <div class="listing-summary">
+                <p id="results-count" role="status" aria-live="polite"></p>
+                <button class="clear-filters" id="clear-filters" type="button">
+                    Clear filters
+                </button>
+            </div>
+
+            <div class="wedding-grid" id="wedding-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <h2>No matching demo listings</h2>
+                <p>Try another destination or an earlier date.</p>
+                <button class="button button-outline" id="reset-empty" type="button">
+                    Show all demo weddings
+                </button>
+            </div>
+
+            <noscript>
+                <p>
+                    Enable JavaScript to view and filter this demonstration collection.
+                    You can also <a href="index.html#enquire">contact AAHVAANN</a>.
+                </p>
+            </noscript>
+
+            <p class="fine-print">
+                All photographs are illustrative stock images.
+                They do not depict the fictional listed hosts or imply endorsement.
+                No payments or bookings are available on this preview page.
+            </p>
+        </section>
+
+        <section class="wedding-guidance">
+            <div class="container">
+                <p class="eyebrow">Before accepting an invitation</p>
+                <h2>A celebration shared with care.</h2>
+
+                <div class="guidance-grid">
+                    <article>
+                        <h3>Understand your invitation</h3>
+                        <p>
+                            Confirm which occasions you can attend, the timing,
+                            arrangements, costs and any limitations.
+                        </p>
+                    </article>
+
+                    <article>
+                        <h3>Follow the family’s guidance</h3>
+                        <p>
+                            Ask about clothing and participation.
+                            Some moments may remain private or family-only.
+                        </p>
+                    </article>
+
+                    <article>
+                        <h3>Ask before photographing</h3>
+                        <p>
+                            Respect the couple, family and other guests.
+                            Ask separately before publishing photographs.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="wedding-cta container">
+            <p class="eyebrow">Looking for something specific?</p>
+            <h2>Tell us about your journey.</h2>
+            <p>
+                Share your destination, travel dates and interests.
+                An enquiry helps start a conversation; it does not confirm availability.
+            </p>
+            <a class="button" href="index.html#enquire">
+                Make a general enquiry ↗
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="wedding-footer">
+        <div class="container wedding-footer-row">
+            <span>© <span id="year"></span> AAHVAANN.</span>
+            <a href="index.html">Back to home ↗</a>
+            <span>Demo listings · Illustrative photography</span>
+        </div>
+    </footer>
+
+    <dialog class="wedding-dialog" id="wedding-dialog" aria-labelledby="dialog-title">
+        <div class="wedding-dialog-content">
+
+            <button class="dialog-close" id="close-dialog" type="button" aria-label="Close wedding details">×</button>
+
+            <p class="eyebrow">Wedding listing preview</p>
+            <h2 id="dialog-title"></h2>
+
+            <p class="dialog-demo-notice">
+                <strong>Fictional demo listing.</strong>
+                This wedding is not a real available event.
+                The form below demonstrates an enquiry workflow only.
+            </p>
+
+            <p id="dialog-description" class="muted"></p>
+
+            <div class="wedding-meta">
+                <div class="meta-row">
+                    <span>Example location</span>
+                    <strong id="dialog-location"></strong>
+                </div>
+                <div class="meta-row">
+                    <span>Example date</span>
+                    <strong id="dialog-date"></strong>
+                </div>
+                <div class="meta-row">
+                    <span>Status</span>
+                    <strong>Demo — not bookable</strong>
+                </div>
+            </div>
+
+            <h3>Arrangements to discuss for a real invitation</h3>
+            <ul>
+                <li>Host consent and the occasions guests may attend.</li>
+                <li>Timing, guest numbers and appropriate clothing.</li>
+                <li>Photography, privacy and participation preferences.</li>
+                <li>Costs, inclusions, transport and cancellation terms.</li>
+                <li>Dietary requirements and accessibility needs.</li>
+            </ul>
+
+            <form class="listing-enquiry-form" id="listing-enquiry-form" action="https://formsubmit.co/ajax/aahvaann24@gmail.com" method="POST" data-email-form="true">
+                    <input type="hidden" name="_subject" value="AAHVAANN wedding experience enquiry">
+                    <input type="hidden" name="_template" value="table">
+
+                <h3>Try the enquiry form</h3>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="guest-name">Your name *</label>
+                        <input id="guest-name" name="name" autocomplete="name" maxlength="100" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="guest-email">Email address *</label>
+                        <input id="guest-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="guest-message">Your message *</label>
+                        <textarea id="guest-message" name="message" maxlength="2000"
+                            placeholder="Please avoid sensitive personal information." required></textarea>
+                    </div>
+                </div>
+
+                <p class="fine-print">
+                    Your enquiry will be sent securely to the AAHVAANN team. This does not book a place.
+                </p>
+
+                <button class="button" type="submit">
+                    Send enquiry →
+                </button>
+
+                <p id="enquiry-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+        </div>
+    </dialog>
+
+    <script>
+        /*
+          Set your business email to enable email drafts.
+          This page never sends enquiries to a server.
+        */
+        const CONTACT_EMAIL = "";
+
+        /*
+          DEMO DATA ONLY.
+    
+          Replace these entries with actual host-approved information.
+          For real dates, use fixed ISO dates such as "2027-02-15".
+          Do not use automatically generated dates for real listings.
+        */
+
+        function demoDate(daysFromToday) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysFromToday);
+
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        const weddings = [
+            {
+                id: "demo-jaipur",
+                title: "A wedding celebration in Jaipur",
+                city: "Jaipur",
+                region: "Rajasthan",
+                date: demoDate(30),
+                image:
+                    "https://i.pinimg.com/736x/0d/a9/f9/0da9f96a8c290c167e4fea61bf5a1a10.jpg",
+                description:
+                    "A fictional example showing how a family-hosted wedding invitation in Jaipur could appear on AAHVAANN.",
+                tags: ["Family celebration", "Host-led invitation"]
+            },
+            {
+                id: "demo-delhi",
+                title: "A family wedding in Delhi",
+                city: "Delhi",
+                region: "Delhi NCR",
+                date: demoDate(45),
+                image:
+                    "https://images.pexels.com/photos/32878569/pexels-photo-32878569.jpeg?auto=compress&cs=tinysrgb&w=900",
+                description:
+                    "A fictional example of a Delhi wedding listing, with arrangements and participation agreed with the host family.",
+                tags: ["Wedding gathering", "Cultural connection"]
+            },
+            {
+                id: "demo-udaipur",
+                title: "A celebration in Udaipur",
+                city: "Udaipur",
+                region: "Rajasthan",
+                date: demoDate(60),
+                image:
+                    "https://images.pexels.com/photos/27635281/pexels-photo-27635281.jpeg?auto=compress&cs=tinysrgb&w=900",
+                description:
+                    "A fictional example illustrating a wedding invitation in Udaipur. It does not represent an actual family or event.",
+                tags: ["Shared traditions", "Invited guests"]
+            }
+        ];
+
+        const grid = document.querySelector("#wedding-grid");
+        const emptyState = document.querySelector("#empty-state");
+        const count = document.querySelector("#results-count");
+        const locationFilter = document.querySelector("#location-filter");
+        const dateFilter = document.querySelector("#date-filter");
+        const sortFilter = document.querySelector("#sort-filter");
+
+        const dialog = document.querySelector("#wedding-dialog");
+        let selectedWedding = null;
+
+        function formatDate(isoDate) {
+            return new Intl.DateTimeFormat("en", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).format(new Date(`${isoDate}T12:00:00`));
+        }
+
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
+
+            if (className) element.className = className;
+            if (text !== undefined) element.textContent = text;
+
+            return element;
+        }
+
+        function createMetaRow(label, value) {
+            const row = createElement("div", "meta-row");
+            row.append(
+                createElement("span", "", label),
+                createElement("strong", "", value)
+            );
+            return row;
+        }
+
+        function createWeddingCard(wedding) {
+            const card = createElement("article", "wedding-card");
+
+            const photo = createElement("div", "wedding-photo");
+            const image = document.createElement("img");
+
+            image.src = wedding.image;
+            image.alt = "Illustrative Indian wedding stock photograph";
+            image.loading = "lazy";
+            image.decoding = "async";
+
+            image.addEventListener("error", () => {
+                image.hidden = true;
+            });
+
+            photo.append(
+                image,
+                createElement("span", "demo-label", "Demo listing"),
+                createElement("span", "photo-caption", "Illustrative photograph")
+            );
+
+            const body = createElement("div", "wedding-body");
+
+            const location = createElement(
+                "p",
+                "wedding-location",
+                `${wedding.city} · ${wedding.region}`
+            );
+
+            const heading = createElement("h2", "", wedding.title);
+
+            const description = createElement(
+                "p",
+                "wedding-description",
+                wedding.description
+            );
+
+            const meta = createElement("div", "wedding-meta");
+            meta.append(
+                createMetaRow("Example date", formatDate(wedding.date)),
+                createMetaRow("Availability", "Demo — not bookable")
+            );
+
+            const tags = createElement("div", "wedding-tags");
+
+            wedding.tags.forEach(tag => {
+                tags.append(createElement("span", "", tag));
+            });
+
+            const button = createElement(
+                "button",
+                "button",
+                "View wedding details ↗"
+            );
+
+            button.type = "button";
+            button.setAttribute(
+                "aria-label",
+                `View details for ${wedding.title}, demo listing`
+            );
+
+            button.addEventListener("click", () => openWedding(wedding));
+
+            body.append(location, heading, description, meta, tags, button);
+            card.append(photo, body);
+
+            return card;
+        }
+
+        function renderWeddings() {
+            let filtered = weddings.filter(wedding => {
+                const matchesLocation =
+                    locationFilter.value === "all" ||
+                    wedding.city === locationFilter.value;
+
+                const matchesDate =
+                    !dateFilter.value ||
+                    wedding.date >= dateFilter.value;
+
+                return matchesLocation && matchesDate;
+            });
+
+            filtered.sort((a, b) => {
+                return sortFilter.value === "latest"
+                    ? b.date.localeCompare(a.date)
+                    : a.date.localeCompare(b.date);
+            });
+
+            grid.replaceChildren();
+
+            filtered.forEach(wedding => {
+                grid.append(createWeddingCard(wedding));
+            });
+
+            emptyState.hidden = filtered.length !== 0;
+
+            count.textContent =
+                `${filtered.length} demo wedding ` +
+                `${filtered.length === 1 ? "listing" : "listings"} shown. ` +
+                "These are not real available events.";
+        }
+
+        function resetFilters() {
+            locationFilter.value = "all";
+            dateFilter.value = "";
+            sortFilter.value = "soonest";
+            renderWeddings();
+        }
+
+        document.querySelector("#filter-form").addEventListener(
+            "submit",
+            event => {
+                event.preventDefault();
+                renderWeddings();
+            }
+        );
+
+        document.querySelector("#clear-filters").addEventListener(
+            "click",
+            resetFilters
+        );
+
+        document.querySelector("#reset-empty").addEventListener(
+            "click",
+            resetFilters
+        );
+
+        function openWedding(wedding) {
+            selectedWedding = wedding;
+
+            document.querySelector("#dialog-title").textContent =
+                wedding.title;
+
+            document.querySelector("#dialog-description").textContent =
+                wedding.description;
+
+            document.querySelector("#dialog-location").textContent =
+                `${wedding.city}, ${wedding.region}`;
+
+            document.querySelector("#dialog-date").textContent =
+                formatDate(wedding.date);
+
+            document.querySelector("#listing-enquiry-form").reset();
+            document.querySelector("#enquiry-status").textContent = "";
+
+            dialog.showModal();
+            document.body.classList.add("modal-open");
+        }
+
+        document.querySelector("#close-dialog").addEventListener(
+            "click",
+            () => dialog.close()
+        );
+
+        dialog.addEventListener("close", () => {
+            document.body.classList.remove("modal-open");
+        });
+
+        document.querySelector("#listing-enquiry-form").addEventListener(
+            "submit",
+            event => {
+                event.preventDefault();
+
+                const status = document.querySelector("#enquiry-status");
+
+                if (!selectedWedding) return;
+
+                if (!CONTACT_EMAIL) {
+                    status.textContent =
+                        "No enquiry has been sent. Add your contact email to CONTACT_EMAIL in this file to enable email drafts.";
+                    return;
+                }
+
+                const data = new FormData(event.currentTarget);
+
+                const subject =
+                    `AAHVAANN demo enquiry: ${selectedWedding.title}`;
+
+                const body = [
+                    "DEMO ENQUIRY — NOT A BOOKING",
+                    "",
+                    `Example listing: ${selectedWedding.title}`,
+                    `Listing ID: ${selectedWedding.id}`,
+                    `Example location: ${selectedWedding.city}`,
+                    `Example date: ${formatDate(selectedWedding.date)}`,
+                    "",
+                    `Name: ${data.get("name")}`,
+                    `Email: ${data.get("email")}`,
+                    "",
+                    "Message:",
+                    data.get("message"),
+                    "",
+                    "This refers to a fictional demonstration listing."
+                ].join("\n");
+
+                window.location.href =
+                    `mailto:${CONTACT_EMAIL}` +
+                    `?subject=${encodeURIComponent(subject)}` +
+                    `&body=${encodeURIComponent(body)}`;
+
+                status.textContent =
+                    "An email draft has been requested in your email app. Review and send it there. No place has been booked.";
+            }
+        );
+
+        /* Mobile navigation */
+
+        const menuButton = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector("#navigation");
+
+        function closeMenu() {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "Menu";
+        }
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = navigation.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.textContent = isOpen ? "Close" : "Menu";
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                navigation.classList.contains("open")
+            ) {
+                closeMenu();
+                menuButton.focus();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 780) closeMenu();
+        });
+
+        document.querySelector("#year").textContent =
+            new Date().getFullYear();
+
+        renderWeddings();
+    </script>
+
+    <script src="forms.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#36594b">
+    <meta name="description" content="Explore food, family and cultural experiences with AAHVAANN.">
+    <title>Food, Family & Culture — AAHVAANN</title>
+    <link rel="stylesheet" href="listings.css">
+</head>
+
+<body>
+    <!-- Original vector illustrations -->
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+        <defs>
+            <symbol id="home-art" viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="100" cy="100" r="82" opacity=".35" />
+                    <path d="M40 95L100 43L160 95M55 82V152H145V82" />
+                    <path d="M86 152V120H114V152" />
+                    <circle cx="78" cy="91" r="9" />
+                    <circle cx="122" cy="91" r="9" />
+                    <path d="M63 113Q78 101 93 113M107 113Q122 101 137 113" />
+                </g>
+            </symbol>
+
+            <symbol id="flower-art" viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="100" cy="100" r="82" opacity=".35" />
+                    <ellipse cx="100" cy="68" rx="15" ry="28" />
+                    <ellipse cx="100" cy="68" rx="15" ry="28" transform="rotate(60 100 100)" />
+                    <ellipse cx="100" cy="68" rx="15" ry="28" transform="rotate(120 100 100)" />
+                    <ellipse cx="100" cy="68" rx="15" ry="28" transform="rotate(180 100 100)" />
+                    <ellipse cx="100" cy="68" rx="15" ry="28" transform="rotate(240 100 100)" />
+                    <ellipse cx="100" cy="68" rx="15" ry="28" transform="rotate(300 100 100)" />
+                    <circle cx="100" cy="100" r="12" />
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement">AAHVAANN — An Invitation to Belong</div>
+
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="index.html">
+                <span class="brand-symbol" aria-hidden="true">❋</span>
+                <span>
+                    <span class="brand-name">AAHVAANN</span>
+                    <span class="brand-tagline">An Invitation to Belong</span>
+                </span>
+            </a>
+
+            <button id="menu-button" class="menu-button" type="button" aria-expanded="false"
+                aria-controls="navigation">Menu</button>
+
+            <div class="nav-links" id="navigation">
+                <a href="index.html">Home</a>
+                <a href="weddings.html">Weddings</a>
+                <a href="festivals.html">Festivals</a>
+                <a href="culture.html" aria-current="page">Food & culture</a>
+                <a class="button small" href="index.html#enquire">Enquire ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="page-title">
+            <img class="hero-photo" id="hero-photo"
+                src="https://i.pinimg.com/1200x/68/4c/b5/684cb5cce6a846ac0aaef0254ad068d1.jpg"
+                alt="Illustrative Indian food platter" fetchpriority="high">
+
+            <div class="container hero-content">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Food, family & culture</span>
+                </nav>
+
+                <p class="eyebrow">A more personal India</p>
+                <h1 id="page-title">A shared table.<br><em>A deeper connection.</em></h1>
+                <p class="hero-description">
+                    Discover regional food, family stories and local traditions
+                    through invitations that bring people together.
+                    Not just something to see—a moment to share.
+                </p>
+                <span class="photo-note">Illustrative stock photograph</span>
+            </div>
+        </section>
+
+        <div class="demo-banner">
+            <div class="container">
+                <strong>Demo preview:</strong> These are fictional examples, not available
+                host visits. Sample dates are generated for demonstration.
+                No places can be booked.
+            </div>
+        </div>
+
+        <section class="section container" aria-labelledby="collection-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Explore the connections</p>
+                    <h2 id="collection-title">Food, family<br><em>& cultural experiences.</em></h2>
+                </div>
+                <p class="section-intro">
+                    Explore the demo collection by destination, experience type and date.
+                    Replace these examples with actual host-approved listings before launch.
+                </p>
+            </div>
+
+            <form class="filters" id="filter-form">
+                <div class="field">
+                    <label for="location-filter">Destination</label>
+                    <select id="location-filter">
+                        <option value="all">All destinations</option>
+                        <option>Jaipur</option>
+                        <option>Kochi</option>
+                        <option>Delhi</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="type-filter">Experience type</label>
+                    <select id="type-filter">
+                        <option value="all">All experiences</option>
+                        <option value="food">Regional food</option>
+                        <option value="family">Family conversations</option>
+                        <option value="culture">Culture & traditions</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="date-filter">On or after</label>
+                    <input id="date-filter" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="sort-filter">Sort by</label>
+                    <select id="sort-filter">
+                        <option value="soonest">Soonest first</option>
+                        <option value="latest">Latest first</option>
+                    </select>
+                </div>
+
+                <button class="button" type="submit">Explore →</button>
+            </form>
+
+            <div class="results-bar">
+                <p id="results-count" role="status" aria-live="polite"></p>
+                <button class="text-button" id="clear-filters" type="button">Clear filters</button>
+            </div>
+
+            <div class="listing-grid" id="listing-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <h3>No matching demo experiences</h3>
+                <p>Try another destination, experience type or date.</p>
+                <button class="button" id="reset-empty" type="button">Show all examples</button>
+            </div>
+
+            <noscript>
+                <p>Enable JavaScript to view the collection, or
+                    <a href="index.html#enquire">contact AAHVAANN</a>.
+                </p>
+            </noscript>
+
+            <p class="fine-print">
+                Photography and vector artwork are illustrative. They do not depict
+                participating hosts or imply endorsement.
+            </p>
+        </section>
+
+        <section class="guidance">
+            <div class="container">
+                <p class="eyebrow">A thoughtful way to connect</p>
+                <h2>Be curious.<br><em>Be a considerate guest.</em></h2>
+
+                <div class="guidance-grid">
+                    <article>
+                        <span class="step">01</span>
+                        <h3>Share your requirements</h3>
+                        <p>Discuss dietary needs, allergies, accessibility and language
+                            preferences before confirming a visit.</p>
+                    </article>
+                    <article>
+                        <span class="step">02</span>
+                        <h3>Respect the invitation</h3>
+                        <p>Follow the host’s guidance about timing, activities,
+                            personal spaces and participation.</p>
+                    </article>
+                    <article>
+                        <span class="step">03</span>
+                        <h3>Ask before photographing</h3>
+                        <p>Get permission before taking or publishing photographs
+                            of people, homes or private moments.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta container">
+            <p class="eyebrow">Looking for something personal?</p>
+            <h2>Your connection starts<br>with a conversation.</h2>
+            <p>Share your destination, travel dates and interests.
+                An enquiry does not confirm availability or a booking.</p>
+            <a class="button" href="index.html#enquire">Make a general enquiry ↗</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-row">
+            <span>© <span id="year"></span> AAHVAANN.</span>
+            <a href="index.html">Back to home ↗</a>
+            <span>Demo listings · Illustrative imagery</span>
+        </div>
+    </footer>
+
+    <dialog id="details-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-content">
+            <button class="dialog-close" id="close-dialog" type="button"
+                aria-label="Close experience details">×</button>
+
+            <p class="eyebrow">Experience preview</p>
+            <h2 id="dialog-title"></h2>
+
+            <p class="dialog-notice">
+                <strong>Fictional demo listing.</strong>
+                This is not an available host visit. The form demonstrates
+                an enquiry workflow, not a booking.
+            </p>
+
+            <p class="muted" id="dialog-description"></p>
+            <dl class="details-list" id="dialog-meta"></dl>
+
+            <h3>What to confirm for a real invitation</h3>
+            <ul class="discussion-list" id="dialog-discussion"></ul>
+
+            <form id="enquiry-form" class="enquiry-form" action="https://formsubmit.co/ajax/aahvaann24@gmail.com" method="POST" data-email-form="true">
+                    <input type="hidden" name="_subject" value="AAHVAANN culture experience enquiry">
+                    <input type="hidden" name="_template" value="table">
+
+                <h3>Try the enquiry form</h3>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="guest-name">Your name *</label>
+                        <input id="guest-name" name="name" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div class="field">
+                        <label for="guest-email">Email address *</label>
+                        <input id="guest-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+                    </div>
+                    <div class="field full">
+                        <label for="guest-message">Your message *</label>
+                        <textarea id="guest-message" name="message" maxlength="2000"
+                            placeholder="Share your interests. Avoid sensitive personal information."
+                            required></textarea>
+                    </div>
+                </div>
+
+                <p class="fine-print">
+                    Your enquiry will be sent securely to the AAHVAANN team.
+                </p>
+
+                <button class="button" type="submit">Send enquiry →</button>
+                <p id="enquiry-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </dialog>
+
+    <script>
+        // Add your business email to enable email drafts.
+        const CONTACT_EMAIL = "";
+
+        // Fictional demo dates only. Use fixed dates for real listings.
+        function demoDate(days) {
+            const date = new Date();
+            date.setDate(date.getDate() + days);
+
+            return [
+                date.getFullYear(),
+                String(date.getMonth() + 1).padStart(2, "0"),
+                String(date.getDate()).padStart(2, "0")
+            ].join("-");
+        }
+
+        const experiences = [
+            {
+                id: "demo-jaipur-food",
+                title: "A regional meal in Jaipur",
+                city: "Jaipur",
+                region: "Rajasthan",
+                type: "food",
+                typeLabel: "Regional food",
+                date: demoDate(20),
+                image: "https://images.pexels.com/photos/32083371/pexels-photo-32083371.jpeg?auto=compress&cs=tinysrgb&w=900",
+                vector: "flower-art",
+                description: "A fictional example of a hosted regional meal, with conversation about the dishes and the stories behind them.",
+                tags: ["Regional flavours", "Shared conversations"],
+                discussion: [
+                    "The host’s consent, menu and visit arrangements.",
+                    "Dietary needs and allergies, including whether they can be accommodated.",
+                    "Timing, guest numbers, costs and included items.",
+                    "Transport, accessibility and cancellation terms."
+                ]
+            },
+            {
+                id: "demo-kochi-family",
+                title: "Stories around a family table",
+                city: "Kochi",
+                region: "Kerala",
+                type: "family",
+                typeLabel: "Family conversations",
+                date: demoDate(35),
+                image: "https://i.pinimg.com/736x/5e/02/d8/5e02d8ac8fc5fdca539b93c5d4a71de2.jpg",
+                vector: "home-art",
+                description: "A fictional example of a family-hosted visit centred on conversation, hospitality and learning about everyday traditions.",
+                tags: ["Family stories", "Cultural exchange"],
+                discussion: [
+                    "What the family wishes to share and which spaces remain private.",
+                    "Language preferences, timing and the expected length of the visit.",
+                    "Whether refreshments or food are included.",
+                    "Photography permissions, costs and accessibility."
+                ]
+            },
+            {
+                id: "demo-delhi-culture",
+                title: "An afternoon of cultural exchange",
+                city: "Delhi",
+                region: "Delhi NCR",
+                type: "culture",
+                typeLabel: "Culture & traditions",
+                date: demoDate(50),
+                image: "https://i.pinimg.com/736x/d6/22/77/d62277ed5bd7ac193f66acd52a44523d.jpg",
+                vector: "flower-art",
+                description: "A fictional example of a hosted cultural conversation, exploring traditions and interests selected by the participating host.",
+                tags: ["Local traditions", "Thoughtful participation"],
+                discussion: [
+                    "The specific activities and what participation involves.",
+                    "The host’s consent and any materials or guidance provided.",
+                    "Language, guest numbers, duration and costs.",
+                    "Photography, transport and cancellation arrangements."
+                ]
+            }
+        ];
+
+        const grid = document.querySelector("#listing-grid");
+        const locationFilter = document.querySelector("#location-filter");
+        const typeFilter = document.querySelector("#type-filter");
+        const dateFilter = document.querySelector("#date-filter");
+        const sortFilter = document.querySelector("#sort-filter");
+        const dialog = document.querySelector("#details-dialog");
+        let selectedExperience = null;
+
+        function element(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function formatDate(value) {
+            return new Intl.DateTimeFormat("en", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).format(new Date(value + "T12:00:00"));
+        }
+
+        function vector(symbol) {
+            const ns = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(ns, "svg");
+            const use = document.createElementNS(ns, "use");
+
+            svg.setAttribute("class", "card-vector");
+            svg.setAttribute("viewBox", "0 0 200 200");
+            svg.setAttribute("aria-hidden", "true");
+            use.setAttribute("href", "#" + symbol);
+            svg.append(use);
+
+            return svg;
+        }
+
+        function metaRow(label, value) {
+            const row = element("div", "meta-row");
+            row.append(element("span", "", label), element("strong", "", value));
+            return row;
+        }
+
+        function createCard(item) {
+            const card = element("article", "listing-card");
+            const visual = element("div", "card-visual visual-" + item.type);
+            const artwork = vector(item.vector);
+
+            visual.append(artwork);
+
+            if (item.image) {
+                artwork.hidden = true;
+
+                const image = element("img");
+                image.src = item.image;
+                image.alt = "Illustrative Indian food platter";
+                image.loading = "lazy";
+                image.decoding = "async";
+
+                image.addEventListener("error", () => {
+                    image.hidden = true;
+                    artwork.hidden = false;
+                });
+
+                visual.append(image);
+            }
+
+            visual.append(
+                element("span", "demo-label", "Demo listing"),
+                element("span", "visual-caption",
+                    item.image ? "Illustrative photograph" : "Original vector artwork")
+            );
+
+            const body = element("div", "card-body");
+            const meta = element("div", "card-meta");
+
+            meta.append(
+                metaRow("Sample date", formatDate(item.date)),
+                metaRow("Experience", item.typeLabel),
+                metaRow("Availability", "Demo — not bookable")
+            );
+
+            const tags = element("div", "card-tags");
+            item.tags.forEach(tag => tags.append(element("span", "", tag)));
+
+            const button = element("button", "button", "View experience details ↗");
+            button.type = "button";
+            button.setAttribute("aria-label", "View " + item.title + ", demo listing");
+            button.addEventListener("click", () => openDetails(item));
+
+            body.append(
+                element("p", "card-location", item.city + " · " + item.region),
+                element("h3", "", item.title),
+                element("p", "card-description", item.description),
+                meta,
+                tags,
+                button
+            );
+
+            card.append(visual, body);
+            return card;
+        }
+
+        function render() {
+            const filtered = experiences.filter(item =>
+                (locationFilter.value === "all" || item.city === locationFilter.value) &&
+                (typeFilter.value === "all" || item.type === typeFilter.value) &&
+                (!dateFilter.value || item.date >= dateFilter.value)
+            );
+
+            filtered.sort((a, b) =>
+                sortFilter.value === "latest"
+                    ? b.date.localeCompare(a.date)
+                    : a.date.localeCompare(b.date)
+            );
+
+            grid.replaceChildren(...filtered.map(createCard));
+            document.querySelector("#empty-state").hidden = filtered.length !== 0;
+            document.querySelector("#results-count").textContent =
+                filtered.length + " demo experience" +
+                (filtered.length === 1 ? "" : "s") +
+                " shown. These are not real available visits.";
+        }
+
+        function resetFilters() {
+            document.querySelector("#filter-form").reset();
+            render();
+        }
+
+        document.querySelector("#filter-form").addEventListener("submit", event => {
+            event.preventDefault();
+            render();
+        });
+
+        document.querySelector("#clear-filters").addEventListener("click", resetFilters);
+        document.querySelector("#reset-empty").addEventListener("click", resetFilters);
+
+        function openDetails(item) {
+            selectedExperience = item;
+
+            document.querySelector("#dialog-title").textContent = item.title;
+            document.querySelector("#dialog-description").textContent = item.description;
+
+            const meta = document.querySelector("#dialog-meta");
+            meta.replaceChildren();
+
+            [
+                ["Example location", item.city + ", " + item.region],
+                ["Sample date", formatDate(item.date)],
+                ["Experience type", item.typeLabel],
+                ["Status", "Demo — not bookable"]
+            ].forEach(([label, value]) => {
+                const row = element("div");
+                row.append(element("dt", "", label), element("dd", "", value));
+                meta.append(row);
+            });
+
+            document.querySelector("#dialog-discussion").replaceChildren(
+                ...item.discussion.map(point => element("li", "", point))
+            );
+
+            document.querySelector("#enquiry-form").reset();
+            document.querySelector("#enquiry-status").textContent = "";
+
+            dialog.showModal();
+            document.body.classList.add("modal-open");
+        }
+
+        document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => document.body.classList.remove("modal-open"));
+
+        document.querySelector("#enquiry-form").addEventListener("submit", event => {
+            event.preventDefault();
+            const status = document.querySelector("#enquiry-status");
+
+            if (!selectedExperience) return;
+
+            if (!CONTACT_EMAIL) {
+                status.textContent =
+                    "No enquiry has been sent. Add your business email to CONTACT_EMAIL in culture.html to enable email drafts.";
+                return;
+            }
+
+            const data = new FormData(event.currentTarget);
+            const subject = "AAHVAANN demo enquiry: " + selectedExperience.title;
+            const body = [
+                "DEMO ENQUIRY — NOT A BOOKING",
+                "",
+                "Example listing: " + selectedExperience.title,
+                "Listing ID: " + selectedExperience.id,
+                "Example location: " + selectedExperience.city,
+                "Sample date: " + formatDate(selectedExperience.date),
+                "",
+                "Name: " + data.get("name"),
+                "Email: " + data.get("email"),
+                "",
+                "Message:",
+                data.get("message"),
+                "",
+                "This refers to a fictional demonstration listing."
+            ].join("\n");
+
+            window.location.href =
+                "mailto:" + CONTACT_EMAIL +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+            status.textContent =
+                "An email draft has been requested in your email app. Review and send it there. No visit has been booked.";
+        });
+
+        const menuButton = document.querySelector("#menu-button");
+        const navigation = document.querySelector("#navigation");
+
+        function closeMenu() {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "Menu";
+        }
+
+        menuButton.addEventListener("click", () => {
+            const open = navigation.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", String(open));
+            menuButton.textContent = open ? "Close" : "Menu";
+        });
+
+        navigation.querySelectorAll("a").forEach(link =>
+            link.addEventListener("click", closeMenu)
+        );
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && navigation.classList.contains("open")) {
+                closeMenu();
+                menuButton.focus();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 780) closeMenu();
+        });
+
+        const heroPhoto = document.querySelector("#hero-photo");
+        heroPhoto.addEventListener("error", () => { heroPhoto.hidden = true; });
+
+        if (heroPhoto.complete && heroPhoto.naturalWidth === 0) {
+            heroPhoto.hidden = true;
+        }
+
+        document.querySelector("#year").textContent = new Date().getFullYear();
+        render();
+    </script>
+    <script src="forms.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#512333">
+
+    <title>Festivals & Traditions — AAHVAANN</title>
+
+    <meta name="description"
+        content="Explore festival and cultural celebration invitations with AAHVAANN. Discover a more personal India through local hosts and shared traditions.">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- This page has its own script. Do not load homepage script.js. -->
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .festival-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 460px;
+            overflow: hidden;
+            background: #64382f;
+            color: white;
+        }
+
+        .festival-hero>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .festival-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(40, 18, 27, .92),
+                    rgba(40, 18, 27, .63) 55%,
+                    rgba(40, 18, 27, .24));
+        }
+
+        .festival-hero-content {
+            position: relative;
+            z-index: 1;
+            padding-block: 65px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 28px;
+            color: #e9d8ce;
+            font-size: .74rem;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+        }
+
+        .festival-hero .eyebrow {
+            color: #eed29a;
+        }
+
+        .festival-hero h1 {
+            margin-bottom: 22px;
+            font-size: clamp(3rem, 5.6vw, 5rem);
+        }
+
+        .festival-hero h1 em {
+            color: #f0d4a4;
+        }
+
+        .festival-hero-description {
+            max-width: 540px;
+            margin-bottom: 0;
+            color: #f0e2d9;
+            font-size: .96rem;
+        }
+
+        .hero-photo-note {
+            display: block;
+            margin-top: 22px;
+            color: #dfc9be;
+            font-size: .65rem;
+        }
+
+        .demo-banner {
+            padding-block: 16px;
+            border-bottom: 1px solid #e4d6bf;
+            background: #f5ead6;
+            color: #665033;
+            font-size: .78rem;
+        }
+
+        .demo-banner p {
+            margin: 0;
+        }
+
+        .festival-section {
+            padding-block: 65px 85px;
+        }
+
+        .listing-toolbar {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            align-items: end;
+            gap: 14px;
+            padding: 24px;
+            border: 1px solid var(--line, #e9e0d6);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .listing-toolbar label {
+            font-size: .72rem;
+            font-weight: 600;
+        }
+
+        .listing-toolbar input,
+        .listing-toolbar select {
+            min-height: 49px;
+        }
+
+        .listing-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0 22px;
+        }
+
+        .listing-summary p {
+            margin: 0;
+            color: var(--muted, #766e68);
+            font-size: .8rem;
+        }
+
+        .clear-filters {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--wine, #512333);
+            font-size: .8rem;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .festival-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .festival-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--line, #e9e0d6);
+            border-radius: 14px;
+            background: white;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .festival-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #342d2c0d;
+        }
+
+        .festival-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 265px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .festival-visual img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .visual-colour {
+            background: linear-gradient(135deg, #c76561, #a24669);
+        }
+
+        .visual-lights {
+            background: linear-gradient(135deg, #783347, #3c2439);
+        }
+
+        .visual-dance {
+            background: linear-gradient(135deg, #ad7339, #774341);
+        }
+
+        .festival-visual::after {
+            content: "";
+            position: absolute;
+            inset: 16px;
+            border: 1px solid #ffffff35;
+            border-radius: 100px 100px 8px 8px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .festival-vector {
+            width: 190px;
+            height: 190px;
+            color: #f1d19a;
+        }
+
+        .demo-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 10px;
+            border-radius: 30px;
+            background: #fff8ed;
+            color: #734d22;
+            font-size: .63rem;
+            font-weight: 700;
+        }
+
+        .visual-caption {
+            position: absolute;
+            right: 12px;
+            bottom: 10px;
+            padding: 3px 7px;
+            border-radius: 3px;
+            background: #0006;
+            color: white;
+            font-size: .58rem;
+        }
+
+        .festival-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .festival-location {
+            margin-bottom: 10px;
+            color: var(--terracotta, #ac6049);
+            font-size: .71rem;
+            font-weight: 650;
+        }
+
+        .festival-body h2 {
+            margin-bottom: 13px;
+            font-size: 1.55rem;
+            letter-spacing: -.025em;
+        }
+
+        .festival-description {
+            color: var(--muted, #766e68);
+            font-size: .86rem;
+        }
+
+        .festival-meta {
+            display: grid;
+            gap: 9px;
+            margin-block: 3px 20px;
+            padding-block: 14px;
+            border-block: 1px solid var(--line, #e9e0d6);
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: .72rem;
+        }
+
+        .meta-row span {
+            color: var(--muted, #766e68);
+        }
+
+        .meta-row strong {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .festival-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .festival-tags span {
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #f7f2eb;
+            color: var(--muted, #766e68);
+            font-size: .62rem;
+        }
+
+        .festival-body .button {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .empty-state {
+            padding: 55px 25px;
+            border: 1px dashed #cdbca9;
+            border-radius: 12px;
+            background: #f7f0e7;
+            text-align: center;
+        }
+
+        .empty-state h2 {
+            font-size: 1.8rem;
+        }
+
+        .empty-state p {
+            color: var(--muted, #766e68);
+        }
+
+        .festival-guidance {
+            padding-block: 65px;
+            border-block: 1px solid var(--line, #e9e0d6);
+            background: #f0e9df;
+        }
+
+        .guidance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 30px;
+        }
+
+        .guidance-grid h3 {
+            font-size: 1.3rem;
+        }
+
+        .guidance-grid p {
+            color: var(--muted, #766e68);
+            font-size: .86rem;
+        }
+
+        .festival-cta {
+            padding-block: 65px;
+            text-align: center;
+        }
+
+        .festival-cta p {
+            max-width: 550px;
+            margin-inline: auto;
+            color: var(--muted, #766e68);
+        }
+
+        .festival-dialog {
+            width: min(680px, calc(100% - 32px));
+            max-height: calc(100dvh - 40px);
+            padding: 0;
+            overflow: auto;
+            border: 1px solid #e9e0d6;
+            border-radius: 16px;
+            background: #fbf8f3;
+            color: #342d2c;
+        }
+
+        .festival-dialog::backdrop {
+            background: rgba(28, 15, 20, .7);
+        }
+
+        .festival-dialog-content {
+            position: relative;
+            padding: 38px;
+        }
+
+        .festival-dialog-content h2 {
+            padding-right: 25px;
+            font-size: 2rem;
+        }
+
+        .festival-dialog-content h3 {
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+
+        .festival-dialog-content ul {
+            padding-left: 20px;
+            color: #766e68;
+            font-size: .88rem;
+        }
+
+        .festival-dialog-content li {
+            margin-bottom: 8px;
+        }
+
+        .dialog-demo-notice {
+            padding: 12px 15px;
+            border: 1px solid #e3d1b4;
+            border-radius: 6px;
+            background: #f5ead6;
+            color: #665033;
+            font-size: .76rem;
+        }
+
+        .listing-enquiry-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9e0d6;
+        }
+
+        .listing-enquiry-form .button {
+            margin-top: 15px;
+        }
+
+        .festival-footer {
+            padding-block: 28px;
+            border-top: 1px solid #e9e0d6;
+            background: #341722;
+            color: #e4d0d5;
+            font-size: .73rem;
+        }
+
+        .festival-footer-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 1050px) {
+            .listing-toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .listing-toolbar .button {
+                grid-column: 1 / -1;
+            }
+
+            .festival-grid {
+                gap: 16px;
+            }
+
+            .festival-body {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .festival-hero {
+                min-height: 410px;
+            }
+
+            .festival-grid,
+            .guidance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .festival-visual {
+                height: 300px;
+            }
+
+            .festival-section {
+                padding-block: 45px 60px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .listing-toolbar {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .festival-dialog-content {
+                padding: 35px 24px 25px;
+            }
+
+            .festival-visual {
+                height: 270px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .festival-card {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Original reusable vector illustrations -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"
+        style="position:absolute;overflow:hidden">
+        <defs>
+
+            <symbol id="diya-art" viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="100" cy="100" r="83" opacity=".4" />
+                    <circle cx="100" cy="100" r="72" opacity=".3" />
+                    <path d="M47 116Q100 183 153 116Z" />
+                    <path d="M47 116Q100 143 153 116" />
+                    <path d="M100 117C70 89 99 76 100 43
+                   C129 77 129 96 100 117Z" />
+                    <path d="M100 111C89 96 99 87 101 76" />
+                    <path d="M66 151H134" />
+                    <path d="M100 21V10M51 55L42 47M149 55L158 47
+                   M31 98H20M169 98H180" />
+                </g>
+            </symbol>
+
+            <symbol id="dance-art" viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="100" cy="100" r="83" opacity=".4" />
+                    <circle cx="100" cy="100" r="70" opacity=".3" />
+                    <path d="M50 145L145 50M55 151L151 55" stroke-width="5" />
+                    <path d="M50 50L145 145M55 44L151 140" stroke-width="5" />
+                    <path d="M60 135L66 141M72 123L78 129
+                   M123 72L129 78M135 60L141 66" />
+                    <path d="M61 61L67 55M73 73L79 67
+                   M122 122L128 116M134 134L140 128" />
+                    <path d="M100 26V36M100 164V174
+                   M26 100H36M164 100H174" />
+                </g>
+            </symbol>
+
+        </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement">
+        AAHVAANN — An Invitation to Belong
+    </div>
+
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+
+            <a class="brand" href="index.html" aria-label="AAHVAANN home">
+                <span class="brand-icon" aria-hidden="true">❋</span>
+                <span>
+                    <span class="brand-name">AAHVAANN</span>
+                    <span class="brand-tagline">An Invitation to Belong</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+                Menu
+            </button>
+
+            <div class="nav-links" id="navigation">
+                <a href="index.html">Home</a>
+                <a href="wedding.html">Weddings</a>
+                <a href="festival.html" aria-current="page">Festivals</a>
+                <a href="culture.html">Food & culture</a>
+                <a class="button button-small" href="index.html#enquire">
+                    Enquire ↗
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="festival-hero" aria-labelledby="page-title">
+            <img id="hero-image"
+                src="https://images.pexels.com/photos/33552203/pexels-photo-33552203.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                alt="An illustrative photograph of a colourful Holi celebration" fetchpriority="high">
+
+            <div class="container festival-hero-content">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Festivals & traditions</span>
+                </nav>
+
+                <p class="eyebrow">Moments of joy</p>
+
+                <h1 id="page-title">
+                    Share the celebration.<br>
+                    <em>Discover the tradition.</em>
+                </h1>
+
+                <p class="festival-hero-description">
+                    Explore invitations built around colour, light, music
+                    and togetherness. Connect with local hosts and discover
+                    what a celebration means to the people sharing it.
+                </p>
+
+                <span class="hero-photo-note">Illustrative stock photograph</span>
+            </div>
+        </section>
+
+        <div class="demo-banner">
+            <div class="container">
+                <p>
+                    <strong>Demo preview:</strong>
+                    These are fictional experience examples, not available events.
+                    Their generated sample dates are not actual Holi, Diwali
+                    or Navratri calendar dates.
+                </p>
+            </div>
+        </div>
+
+        <section class="festival-section container" aria-labelledby="listing-heading">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Explore the celebrations</p>
+                    <h2 id="listing-heading">Upcoming festivals & traditions</h2>
+                </div>
+
+                <p class="section-intro">
+                    Preview the listing experience below.
+                    Replace these examples with real, host-approved
+                    events and verified dates before publishing.
+                </p>
+            </div>
+
+            <form class="listing-toolbar" id="filter-form">
+
+                <div class="field">
+                    <label for="location-filter">Destination</label>
+                    <select id="location-filter">
+                        <option value="all">All destinations</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="festival-filter">Celebration theme</label>
+                    <select id="festival-filter">
+                        <option value="all">All themes</option>
+                        <option value="colour">Colour & celebration</option>
+                        <option value="lights">Lights & traditions</option>
+                        <option value="dance">Music & dance</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="date-filter">On or after</label>
+                    <input id="date-filter" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="sort-filter">Sort by</label>
+                    <select id="sort-filter">
+                        <option value="soonest">Soonest first</option>
+                        <option value="latest">Latest first</option>
+                    </select>
+                </div>
+
+                <button class="button" type="submit">
+                    Explore →
+                </button>
+
+            </form>
+
+            <div class="listing-summary">
+                <p id="results-count" role="status" aria-live="polite"></p>
+
+                <button class="clear-filters" id="clear-filters" type="button">
+                    Clear filters
+                </button>
+            </div>
+
+            <div class="festival-grid" id="festival-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <h2>No matching demo experiences</h2>
+                <p>Try another destination, theme or date.</p>
+                <button class="button button-outline" id="reset-empty" type="button">
+                    Show all demo experiences
+                </button>
+            </div>
+
+            <noscript>
+                <p>
+                    Enable JavaScript to view and filter this demo collection.
+                    You can also
+                    <a href="index.html#enquire">contact AAHVAANN</a>.
+                </p>
+            </noscript>
+
+            <p class="fine-print">
+                Photographs and vector artwork are illustrative.
+                They do not depict the fictional listed hosts.
+                No payments, reservations or bookings are available on this preview.
+            </p>
+
+        </section>
+
+        <section class="festival-guidance">
+            <div class="container">
+                <p class="eyebrow">A thoughtful way to participate</p>
+                <h2>Enjoy the moment.<br>Respect the invitation.</h2>
+
+                <div class="guidance-grid">
+                    <article>
+                        <h3>Understand the occasion</h3>
+                        <p>
+                            Ask your host about the activities, customs
+                            and which parts of the celebration guests may join.
+                        </p>
+                    </article>
+
+                    <article>
+                        <h3>Share your needs beforehand</h3>
+                        <p>
+                            Discuss dietary, accessibility and other participation
+                            requirements before agreeing to an experience.
+                        </p>
+                    </article>
+
+                    <article>
+                        <h3>Ask before participating or photographing</h3>
+                        <p>
+                            Respect personal boundaries, private moments
+                            and your host’s photography preferences.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="festival-cta container">
+            <p class="eyebrow">Have a celebration in mind?</p>
+            <h2>Your connection begins<br>with a conversation.</h2>
+            <p>
+                Tell us the festival, region and travel dates you are
+                interested in. An enquiry does not confirm an invitation
+                or event availability.
+            </p>
+
+            <a class="button" href="index.html#enquire">
+                Make a general enquiry ↗
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="festival-footer">
+        <div class="container festival-footer-row">
+            <span>© <span id="year"></span> AAHVAANN.</span>
+            <a href="index.html">Back to home ↗</a>
+            <span>Demo listings · Illustrative imagery</span>
+        </div>
+    </footer>
+
+    <dialog class="festival-dialog" id="festival-dialog" aria-labelledby="dialog-title">
+        <div class="festival-dialog-content">
+
+            <button class="dialog-close" id="close-dialog" type="button" aria-label="Close festival details">×</button>
+
+            <p class="eyebrow">Festival experience preview</p>
+            <h2 id="dialog-title"></h2>
+
+            <p class="dialog-demo-notice">
+                <strong>Fictional demo listing.</strong>
+                This is not an available event.
+                The sample date is not a verified festival-calendar date.
+            </p>
+
+            <p id="dialog-description" class="muted"></p>
+
+            <div class="festival-meta">
+                <div class="meta-row">
+                    <span>Example location</span>
+                    <strong id="dialog-location"></strong>
+                </div>
+                <div class="meta-row">
+                    <span>Sample date</span>
+                    <strong id="dialog-date"></strong>
+                </div>
+                <div class="meta-row">
+                    <span>Theme</span>
+                    <strong id="dialog-theme"></strong>
+                </div>
+                <div class="meta-row">
+                    <span>Status</span>
+                    <strong>Demo — not bookable</strong>
+                </div>
+            </div>
+
+            <h3>Arrangements to discuss for a real invitation</h3>
+            <ul id="dialog-discussion"></ul>
+
+            <form class="listing-enquiry-form" id="listing-enquiry-form" action="https://formsubmit.co/ajax/aahvaann24@gmail.com" method="POST" data-email-form="true">
+                    <input type="hidden" name="_subject" value="AAHVAANN festival experience enquiry">
+                    <input type="hidden" name="_template" value="table">
+
+                <h3>Try the enquiry form</h3>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="guest-name">Your name *</label>
+                        <input id="guest-name" name="name" autocomplete="name" maxlength="100" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="guest-email">Email address *</label>
+                        <input id="guest-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="guest-message">Your message *</label>
+                        <textarea id="guest-message" name="message" maxlength="2000"
+                            placeholder="Share your interests. Please avoid sensitive personal information."
+                            required></textarea>
+                    </div>
+                </div>
+
+                <p class="fine-print">
+                    Your enquiry will be sent securely to the AAHVAANN team. This does not reserve or book a place.
+                </p>
+
+                <button class="button" type="submit">
+                    Send enquiry →
+                </button>
+
+                <p id="enquiry-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+        </div>
+    </dialog>
+
+    <script>
+        /*
+          Add your business email to enable email drafts.
+          This page does not send information to a server.
+        */
+        const CONTACT_EMAIL = "";
+
+        /*
+          DEMO DATA ONLY.
+    
+          Generated dates demonstrate filtering.
+          They are NOT actual dates of Holi, Diwali or Navratri.
+    
+          Use fixed, verified event dates for real listings:
+          date: "YYYY-MM-DD"
+        */
+
+        function demoDate(daysFromToday) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysFromToday);
+
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        const festivals = [
+            {
+                id: "demo-colour-jaipur",
+                title: "Colour & celebration in Jaipur",
+                city: "Jaipur",
+                region: "Rajasthan",
+                category: "colour",
+                theme: "Holi-inspired concept",
+                date: demoDate(30),
+                visual: "colour",
+                image:
+                    "https://images.pexels.com/photos/33552203/pexels-photo-33552203.jpeg?auto=compress&cs=tinysrgb&w=900",
+                description:
+                    "A fictional example of a locally hosted colour-celebration experience. This does not represent a real Holi event or actual festival date.",
+                tags: ["Colour & connection", "Local hosting"],
+                discussion: [
+                    "The actual event date and the host’s consent.",
+                    "Which activities visitors may join.",
+                    "Clothing guidance and consent before applying colours.",
+                    "Suitability, accessibility and personal participation needs.",
+                    "Costs, inclusions, transport and cancellation terms."
+                ]
+            },
+            {
+                id: "demo-lights-delhi",
+                title: "An evening of lights in Delhi",
+                city: "Delhi",
+                region: "Delhi NCR",
+                category: "lights",
+                theme: "Diwali-inspired concept",
+                date: demoDate(45),
+                visual: "lights",
+                image: "https://i.pinimg.com/1200x/65/dd/db/65dddb4fba29f7ddb34b2e94acb4f22d.jpg",
+                description:
+                    "A fictional example of a family-hosted evening exploring lights, conversation and shared traditions. It is not a real Diwali listing.",
+                tags: ["Lights & traditions", "Family connection"],
+                discussion: [
+                    "The confirmed occasion, date and invitation.",
+                    "Activities or traditions the family wishes to share.",
+                    "Whether a meal is included and any dietary requirements.",
+                    "Photography permissions and private family moments.",
+                    "Timing, costs, transport and cancellation arrangements."
+                ]
+            },
+            {
+                id: "demo-dance-ahmedabad",
+                title: "Music & togetherness in Ahmedabad",
+                city: "Ahmedabad",
+                region: "Gujarat",
+                category: "dance",
+                theme: "Navratri-inspired concept",
+                date: demoDate(60),
+                visual: "dance",
+                image: "https://i.pinimg.com/736x/55/f3/3b/55f33b8848cde814ccca4b284be88d62.jpg",
+                description:
+                    "A fictional example of a hosted music-and-dance cultural experience. It does not advertise a real Navratri event or confirmed guest access.",
+                tags: ["Music & dance", "Cultural participation"],
+                discussion: [
+                    "The actual event, date and permission to attend.",
+                    "Whether any venue admission is included.",
+                    "Appropriate clothing and participation guidance.",
+                    "Accessibility, timing and transport arrangements.",
+                    "Costs, photography preferences and cancellation terms."
+                ]
+            }
+        ];
+
+        const grid = document.querySelector("#festival-grid");
+        const emptyState = document.querySelector("#empty-state");
+        const resultsCount = document.querySelector("#results-count");
+
+        const locationFilter = document.querySelector("#location-filter");
+        const festivalFilter = document.querySelector("#festival-filter");
+        const dateFilter = document.querySelector("#date-filter");
+        const sortFilter = document.querySelector("#sort-filter");
+
+        const dialog = document.querySelector("#festival-dialog");
+        let selectedFestival = null;
+
+        function formatDate(isoDate) {
+            return new Intl.DateTimeFormat("en", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).format(new Date(`${isoDate}T12:00:00`));
+        }
+
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
+
+            if (className) element.className = className;
+            if (text !== undefined) element.textContent = text;
+
+            return element;
+        }
+
+        function createMetaRow(label, value) {
+            const row = createElement("div", "meta-row");
+
+            row.append(
+                createElement("span", "", label),
+                createElement("strong", "", value)
+            );
+
+            return row;
+        }
+
+        function createVector(symbolId) {
+            const namespace = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(namespace, "svg");
+            const use = document.createElementNS(namespace, "use");
+
+            svg.setAttribute("class", "festival-vector");
+            svg.setAttribute("viewBox", "0 0 200 200");
+            svg.setAttribute("aria-hidden", "true");
+            svg.setAttribute("focusable", "false");
+
+            use.setAttribute("href", `#${symbolId}`);
+
+            svg.appendChild(use);
+            return svg;
+        }
+
+        function createFestivalCard(festival) {
+            const card = createElement("article", "festival-card");
+
+            const visual = createElement(
+                "div",
+                `festival-visual visual-${festival.visual}`
+            );
+
+            if (festival.image) {
+                const image = document.createElement("img");
+
+                image.src = festival.image;
+                image.alt = "Illustrative photograph of a Holi celebration";
+                image.loading = "lazy";
+                image.decoding = "async";
+
+                image.addEventListener("error", () => {
+                    image.hidden = true;
+
+                    const fallback = createElement(
+                        "span",
+                        "",
+                        "Colour · Celebration · Connection"
+                    );
+
+                    fallback.style.color = "#fff5e8";
+                    fallback.style.fontFamily = "Georgia, serif";
+                    fallback.style.fontSize = "1.1rem";
+                    fallback.style.padding = "25px";
+                    fallback.style.textAlign = "center";
+
+                    visual.appendChild(fallback);
+                });
+
+                visual.appendChild(image);
+            } else {
+                visual.appendChild(
+                    createVector(
+                        festival.visual === "lights"
+                            ? "diya-art"
+                            : "dance-art"
+                    )
+                );
+            }
+
+            visual.append(
+                createElement("span", "demo-label", "Demo listing"),
+                createElement(
+                    "span",
+                    "visual-caption",
+                    festival.image
+                        ? "Illustrative photograph"
+                        : "Original vector illustration"
+                )
+            );
+
+            const body = createElement("div", "festival-body");
+
+            const location = createElement(
+                "p",
+                "festival-location",
+                `${festival.city} · ${festival.region}`
+            );
+
+            const heading = createElement("h2", "", festival.title);
+
+            const description = createElement(
+                "p",
+                "festival-description",
+                festival.description
+            );
+
+            const meta = createElement("div", "festival-meta");
+
+            meta.append(
+                createMetaRow("Sample date", formatDate(festival.date)),
+                createMetaRow("Theme", festival.theme),
+                createMetaRow("Availability", "Demo — not bookable")
+            );
+
+            const tags = createElement("div", "festival-tags");
+
+            festival.tags.forEach(tag => {
+                tags.appendChild(createElement("span", "", tag));
+            });
+
+            const button = createElement(
+                "button",
+                "button",
+                "View experience details ↗"
+            );
+
+            button.type = "button";
+            button.setAttribute(
+                "aria-label",
+                `View details for ${festival.title}, demo listing`
+            );
+
+            button.addEventListener("click", () => {
+                openFestival(festival);
+            });
+
+            body.append(
+                location,
+                heading,
+                description,
+                meta,
+                tags,
+                button
+            );
+
+            card.append(visual, body);
+            return card;
+        }
+
+        function renderFestivals() {
+            const filtered = festivals.filter(festival => {
+                const matchesLocation =
+                    locationFilter.value === "all" ||
+                    festival.city === locationFilter.value;
+
+                const matchesTheme =
+                    festivalFilter.value === "all" ||
+                    festival.category === festivalFilter.value;
+
+                const matchesDate =
+                    !dateFilter.value ||
+                    festival.date >= dateFilter.value;
+
+                return matchesLocation && matchesTheme && matchesDate;
+            });
+
+            filtered.sort((a, b) => {
+                return sortFilter.value === "latest"
+                    ? b.date.localeCompare(a.date)
+                    : a.date.localeCompare(b.date);
+            });
+
+            grid.replaceChildren();
+
+            filtered.forEach(festival => {
+                grid.appendChild(createFestivalCard(festival));
+            });
+
+            emptyState.hidden = filtered.length !== 0;
+
+            resultsCount.textContent =
+                `${filtered.length} demo ` +
+                `${filtered.length === 1 ? "experience" : "experiences"} shown. ` +
+                "These are not real available events.";
+        }
+
+        function resetFilters() {
+            locationFilter.value = "all";
+            festivalFilter.value = "all";
+            dateFilter.value = "";
+            sortFilter.value = "soonest";
+
+            renderFestivals();
+        }
+
+        document.querySelector("#filter-form").addEventListener(
+            "submit",
+            event => {
+                event.preventDefault();
+                renderFestivals();
+            }
+        );
+
+        document.querySelector("#clear-filters").addEventListener(
+            "click",
+            resetFilters
+        );
+
+        document.querySelector("#reset-empty").addEventListener(
+            "click",
+            resetFilters
+        );
+
+        function openFestival(festival) {
+            selectedFestival = festival;
+
+            document.querySelector("#dialog-title").textContent =
+                festival.title;
+
+            document.querySelector("#dialog-description").textContent =
+                festival.description;
+
+            document.querySelector("#dialog-location").textContent =
+                `${festival.city}, ${festival.region}`;
+
+            document.querySelector("#dialog-date").textContent =
+                formatDate(festival.date);
+
+            document.querySelector("#dialog-theme").textContent =
+                festival.theme;
+
+            const discussionList =
+                document.querySelector("#dialog-discussion");
+
+            discussionList.replaceChildren();
+
+            festival.discussion.forEach(point => {
+                discussionList.appendChild(
+                    createElement("li", "", point)
+                );
+            });
+
+            document.querySelector("#listing-enquiry-form").reset();
+            document.querySelector("#enquiry-status").textContent = "";
+
+            dialog.showModal();
+            document.body.classList.add("modal-open");
+        }
+
+        document.querySelector("#close-dialog").addEventListener(
+            "click",
+            () => dialog.close()
+        );
+
+        dialog.addEventListener("close", () => {
+            document.body.classList.remove("modal-open");
+        });
+
+        document.querySelector("#listing-enquiry-form").addEventListener(
+            "submit",
+            event => {
+                event.preventDefault();
+
+                const status = document.querySelector("#enquiry-status");
+
+                if (!selectedFestival) return;
+
+                if (!CONTACT_EMAIL) {
+                    status.textContent =
+                        "No enquiry has been sent. Add your contact email to CONTACT_EMAIL in this file to enable email drafts.";
+                    return;
+                }
+
+                const data = new FormData(event.currentTarget);
+
+                const subject =
+                    `AAHVAANN demo enquiry: ${selectedFestival.title}`;
+
+                const body = [
+                    "DEMO ENQUIRY — NOT A BOOKING",
+                    "",
+                    `Example listing: ${selectedFestival.title}`,
+                    `Listing ID: ${selectedFestival.id}`,
+                    `Theme: ${selectedFestival.theme}`,
+                    `Example location: ${selectedFestival.city}`,
+                    `Sample date: ${formatDate(selectedFestival.date)}`,
+                    "",
+                    "The sample date is not a verified festival date.",
+                    "",
+                    `Name: ${data.get("name")}`,
+                    `Email: ${data.get("email")}`,
+                    "",
+                    "Message:",
+                    data.get("message"),
+                    "",
+                    "This refers to a fictional demonstration listing."
+                ].join("\n");
+
+                window.location.href =
+                    `mailto:${CONTACT_EMAIL}` +
+                    `?subject=${encodeURIComponent(subject)}` +
+                    `&body=${encodeURIComponent(body)}`;
+
+                status.textContent =
+                    "An email draft has been requested in your email app. Review and send it there. No place has been reserved or booked.";
+            }
+        );
+
+        /* Mobile navigation */
+
+        const menuButton = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector("#navigation");
+
+        function closeMenu() {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.textContent = "Menu";
+        }
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = navigation.classList.toggle("open");
+
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.textContent = isOpen ? "Close" : "Menu";
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (
+                event.key === "Escape" &&
+                navigation.classList.contains("open")
+            ) {
+                closeMenu();
+                menuButton.focus();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 780) closeMenu();
+        });
+
+        /* Keep the hero readable if the external photo fails. */
+
+        const heroImage = document.querySelector("#hero-image");
+
+        heroImage.addEventListener("error", () => {
+            heroImage.hidden = true;
+        });
+
+        if (heroImage.complete && heroImage.naturalWidth === 0) {
+            heroImage.hidden = true;
+        }
+
+        document.querySelector("#year").textContent =
+            new Date().getFullYear();
+
+        renderFestivals();
+    </script>
+
+    <script src="forms.js" defer></script>
+</body>
+
+</html>
